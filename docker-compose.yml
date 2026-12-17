@@ -1,0 +1,44 @@
+# Лимиты ФИКСИРОВАННЫЕ: между лабораторными не менять (если это не часть эксперимента).
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: nfclick
+      POSTGRES_USER: nfclick
+      POSTGRES_PASSWORD: nfclick
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nfclick -d nfclick"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1g
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/nfclick
+      SPRING_DATASOURCE_USERNAME: nfclick
+      SPRING_DATASOURCE_PASSWORD: nfclick
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_OPEN_IN_VIEW: "false"
+    ports:
+      - "8080:8080"
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1g
+
+volumes:
+  pgdata:

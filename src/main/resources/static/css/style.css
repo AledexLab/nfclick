@@ -1,0 +1,427 @@
+/* ---------- Цвета и базовые настройки ---------- */
+
+:root {
+  color-scheme: dark;
+
+  --background: #0c111b;
+  --surface: #141d2b;
+  --surface-hover: #1b283a;
+  --input-background: #0e1623;
+
+  --border: #29364a;
+  --text: #e7edf7;
+  --text-muted: #93a4bc;
+
+  --accent: #63dec7;
+  --accent-hover: #89ecda;
+  --danger: #ff8c9c;
+
+  --radius: 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 32px;
+
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgb(56 162 150 / 10%),
+      transparent 50%
+    ),
+    var(--background);
+
+  color: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+/* ---------- Общая структура ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* ---------- Карточки ---------- */
+
+.controls form,
+.tableContainer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 15%);
+}
+
+.controls form {
+  padding: 24px;
+}
+
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.inpContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formTitle {
+  margin: 0 0 20px;
+
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Подписи и поля ---------- */
+
+label {
+  display: block;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 13px;
+
+  background: var(--input-background);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+input::placeholder {
+  color: #64758e;
+}
+
+input:hover,
+select:hover {
+  border-color: #435570;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(99 222 199 / 12%);
+}
+
+select {
+  cursor: pointer;
+}
+
+input#tag_uid {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+
+#coins_input {
+  margin-top: 8px;
+}
+
+/* ---------- Кнопки ---------- */
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 11px 16px;
+
+  background: var(--surface-hover);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+button:hover {
+  background: #24354b;
+  border-color: #435570;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Основные действия */
+
+.controls button[type="submit"],
+#show_button {
+  background: var(--accent);
+  color: #08251f;
+  border-color: transparent;
+}
+
+.controls button[type="submit"]:hover,
+#show_button:hover {
+  background: var(--accent-hover);
+}
+
+/* Удаление и списание */
+
+#unregister_button,
+.controls button[value="get"] {
+  background: rgb(255 140 156 / 7%);
+  color: var(--danger);
+  border-color: rgb(255 140 156 / 25%);
+}
+
+#unregister_button:hover,
+.controls button[value="get"]:hover {
+  background: rgb(255 140 156 / 15%);
+  border-color: rgb(255 140 156 / 50%);
+}
+
+.transButtsContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* ---------- Область таблицы ---------- */
+
+.tableContainer {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.showButtonContainer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+#table_select {
+  flex: 1 1 240px;
+  width: auto;
+}
+
+.showButtonContainer button {
+  flex-shrink: 0;
+}
+
+/* ---------- Таблица ---------- */
+
+#data_table {
+  width: 100%;
+  border-collapse: collapse;
+
+  font-size: 13px;
+  text-align: left;
+}
+
+#data_table th,
+#data_table td {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+#data_table th {
+  background: #182334;
+  color: var(--text-muted);
+
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#data_table td {
+  font-variant-numeric: tabular-nums;
+}
+
+#data_table tbody tr {
+  transition: background-color 120ms ease;
+}
+
+#data_table tbody tr:nth-child(even) {
+  background: rgb(255 255 255 / 1.5%);
+}
+
+#data_table tbody tr:hover {
+  background: rgb(99 222 199 / 5%);
+}
+
+#data_table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---------- Заголовок страницы ---------- */
+
+.pageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  max-width: 1600px;
+  margin: 0 auto 28px;
+}
+
+.pageHeader h1 {
+  margin: 0;
+
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.06em;
+}
+
+.pageHeader h1 span {
+  color: var(--accent);
+}
+
+.pageHeader p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.headerBadge {
+  padding: 7px 12px;
+
+  background: rgb(99 222 199 / 7%);
+  color: var(--accent);
+
+  border: 1px solid rgb(99 222 199 / 20%);
+  border-radius: 999px;
+
+  font-size: 12px;
+}
+
+/* ---------- Адаптация ---------- */
+
+@media (max-width: 1000px) {
+  body {
+    padding: 20px;
+  }
+
+  .layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .controls form {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+@media (max-width: 540px) {
+  body {
+    padding: 16px;
+  }
+
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .showButtonContainer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  #table_select {
+    width: 100%;
+  }
+
+  #data_table th,
+  #data_table td {
+    padding: 12px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
