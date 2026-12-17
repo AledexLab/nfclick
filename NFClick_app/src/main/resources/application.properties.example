@@ -1,0 +1,5 @@
+spring.datasource.url=jdbc:postgresql://localhost:5432/nfclick
+spring.datasource.username=postgres
+spring.datasource.password=change_me
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.open-in-view=false

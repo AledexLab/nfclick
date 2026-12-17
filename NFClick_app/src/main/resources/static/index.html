@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="js/script.js" defer></script>
+
+    <title>NFClick</title>
+  </head>
+  <body>
+    <header class="pageHeader">
+      <div>
+        <h1>NF<span>Click</span></h1>
+        <p>Управление метками и транзакциями</p>
+      </div>
+
+      <span class="headerBadge">Панель управления</span>
+    </header>
+    <main class="layout">
+      <div class="controls">
+        <form action="record_form" id="registration_form">
+          <h2 class="formTitle">Регистрация метки</h2>
+          <div class="formContainer">
+            <div class="inpContainer">
+              <label for="tag_uid">Tag UID</label>
+              <input
+                id="tag_uid"
+                name="TagUid"
+                type="text"
+                placeholder="Например, A1B2C3D4"
+                required
+              />
+            </div>
+            <div class="inpContainer">
+              <label for="email_input">Email</label>
+              <input
+                id="email_input"
+                name="EmailInput"
+                type="email"
+                placeholder="user@example.com"
+                required
+              />
+            </div>
+            <div class="inpContainer">
+              <label for="phone_input">Phone number</label>
+              <input
+                id="phone_input"
+                name="PhoneInput"
+                type="tel"
+                placeholder="+358 …"
+                required
+              />
+            </div>
+            <div class="inpContainer">
+              <button type="submit" class="butt">Зарегистрировать метку</button>
+              <button id="unregister_button" type="button" class="butt">
+                Удалить метку
+              </button>
+            </div>
+          </div>
+        </form>
+        <form action="transaction" id="transaction_form">
+          <h2 class="formTitle">Операции с балансом</h2>
+          <label for="coins_input">Количество коинов</label>
+          <input id="coins_input" name="CoinsInput" type="text" />
+
+          <div class="transButtsContainer">
+            <button type="submit" value="add">Добавить</button>
+            <button type="submit" value="get">Забрать</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="tableContainer">
+        <div class="showButtonContainer">
+          <select name="TableSelection" id="table_select">
+            <option value="reg_tags_table">Зарегистрированные метки</option>
+            <option value="operations_table">Таблица транзакций</option>
+            <option value="tags_table">Баланс меток</option>
+            <option value="scans_history_table">Таблица всех сканов</option>
+            <option value="products">Товары</option>
+          </select>
+          <button type="button" id="show_button">Показать таблицу</button>
+          <button type="button" id="reload_button">Обновить таблицу</button>
+        </div>
+        <table id="data_table">
+          <thead>
+            <!--реализация в js-->
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>
