@@ -1,0 +1,64 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: loadtest/measure_tagscan_protocols.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 15m30s max duration (incl. graceful stop):
+              * protocol_comparison: 10 iterations shared among 1 VUs (maxDuration: 15m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 1/1 VUs, 3 complete and 0 interrupted iterations
+protocol_comparison   [  30% ] 1 VUs  00m01.0s/15m0s  03/10 shared iters
+
+running (00m02.0s), 1/1 VUs, 7 complete and 0 interrupted iterations
+protocol_comparison   [  70% ] 1 VUs  00m02.0s/15m0s  07/10 shared iters
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 10      4.099717/s
+    checks_succeeded...: 100.00% 10 out of 10
+    checks_failed......: 0.00%   0 out of 10
+
+    ✓ gRPC stream returned records
+
+    CUSTOM
+    first_call_latency_ms........: avg=354ms    med=354ms    p(95)=354ms    p(99)=354ms    max=354ms   
+    transport_latency_ms.........: avg=243.8ms  med=213ms    p(95)=375.45ms p(99)=389.49ms max=393ms   
+    transport_payload_bytes......: avg=710000   med=710000   p(95)=710000   p(99)=710000   max=710000  
+    transport_rows...............: avg=10000    med=10000    p(95)=10000    p(99)=10000    max=10000   
+
+    EXECUTION
+    iteration_duration...........: avg=243.9ms  med=213.36ms p(95)=375.63ms p(99)=389.72ms max=393.25ms
+    iterations...................: 10     4.099717/s
+    vus..........................: 1      min=1          max=1
+    vus_max......................: 1      min=1          max=1
+
+    NETWORK
+    data_received................: 7.1 MB 2.9 MB/s
+    data_sent....................: 2.3 kB 944 B/s
+
+    GRPC
+    grpc_req_duration............: avg=233.73ms med=202.24ms p(95)=353.39ms p(99)=376.67ms max=382.49ms
+    grpc_streams.................: 10     4.099717/s
+    grpc_streams_msgs_received...: 100000 40997.165866/s
+    grpc_streams_msgs_sent.......: 10     4.099717/s
+
+
+
+
+running (00m02.4s), 0/1 VUs, 10 complete and 0 interrupted iterations
+protocol_comparison ✓ [ 100% ] 1 VUs  00m02.4s/15m0s  10/10 shared iters

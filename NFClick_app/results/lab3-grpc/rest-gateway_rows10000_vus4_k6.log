@@ -1,0 +1,73 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: loadtest/measure_tagscan_protocols.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 4 max VUs, 15m30s max duration (incl. graceful stop):
+              * protocol_comparison: 40 iterations shared among 4 VUs (maxDuration: 15m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 4/4 VUs, 4 complete and 0 interrupted iterations
+protocol_comparison   [  10% ] 4 VUs  00m01.0s/15m0s  04/40 shared iters
+
+running (00m02.0s), 4/4 VUs, 15 complete and 0 interrupted iterations
+protocol_comparison   [  38% ] 4 VUs  00m02.0s/15m0s  15/40 shared iters
+
+running (00m03.0s), 4/4 VUs, 23 complete and 0 interrupted iterations
+protocol_comparison   [  57% ] 4 VUs  00m03.0s/15m0s  23/40 shared iters
+
+running (00m04.0s), 4/4 VUs, 24 complete and 0 interrupted iterations
+protocol_comparison   [  60% ] 4 VUs  00m04.0s/15m0s  24/40 shared iters
+
+running (00m05.0s), 4/4 VUs, 32 complete and 0 interrupted iterations
+protocol_comparison   [  80% ] 4 VUs  00m05.0s/15m0s  32/40 shared iters
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 40      7.088514/s
+    checks_succeeded...: 100.00% 40 out of 40
+    checks_failed......: 0.00%   0 out of 40
+
+    ✓ REST returns 200
+
+    CUSTOM
+    first_call_latency_ms..........: avg=793ms    med=793.5ms  p(95)=836.95ms p(99)=837.79ms max=838ms  
+    transport_latency_ms...........: avg=547.27ms med=424ms    p(95)=1.29s    p(99)=1.47s    max=1.54s  
+    transport_payload_bytes........: avg=1170001  med=1170001  p(95)=1170001  p(99)=1170001  max=1170001
+    transport_rows.................: avg=10000    med=10000    p(95)=10000    p(99)=10000    max=10000  
+
+    HTTP
+    http_req_duration..............: avg=546.91ms med=424.04ms p(95)=1.29s    p(99)=1.47s    max=1.54s  
+      { expected_response:true }...: avg=546.91ms med=424.04ms p(95)=1.29s    p(99)=1.47s    max=1.54s  
+    http_req_failed................: 0.00%  0 out of 40
+    http_reqs......................: 40     7.088514/s
+
+    EXECUTION
+    iteration_duration.............: avg=560.63ms med=443.54ms p(95)=1.31s    p(99)=1.48s    max=1.55s  
+    iterations.....................: 40     7.088514/s
+    vus............................: 4      min=4       max=4
+    vus_max........................: 4      min=4       max=4
+
+    NETWORK
+    data_received..................: 47 MB  8.3 MB/s
+    data_sent......................: 3.2 kB 560 B/s
+
+
+
+
+running (00m05.6s), 0/4 VUs, 40 complete and 0 interrupted iterations
+protocol_comparison ✓ [ 100% ] 4 VUs  00m05.6s/15m0s  40/40 shared iters

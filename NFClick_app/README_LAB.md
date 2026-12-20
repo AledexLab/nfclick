@@ -42,7 +42,7 @@ curl -i -X POST http://localhost:8080/api/scans \
 тот же ключ с другим телом возвращает `409`. Прямой вызов сервиса доступен на
 `http://localhost:8081/api/scans`. Таймауты шлюза настраиваются переменными
 `TAGSCAN_CONNECT_TIMEOUT` (по умолчанию 250 мс) и `TAGSCAN_READ_TIMEOUT`
-(по умолчанию 1000 мс).
+(текущее значение по умолчанию — 3000 мс).
 
 Сравнить прямой REST-вызов и вызов через шлюз для нескольких запросов на одну
 итерацию можно так:
@@ -69,6 +69,9 @@ k6 run -e CALLS=5 --summary-export results/lab2-rest/network_calls_5.json \
 показывает результаты по тегам экспериментов: сценарий, целевой RPS, throughput,
 перцентили задержки и долю ошибок. На нём также есть столбчатые графики сравнения
 throughput и p50 между ЛР1 и последним доступным прогоном ЛР2.
+Для ЛР3 на дашборд добавлены отдельные панели throughput и p50 для прямого REST,
+прямого gRPC streaming и обоих вариантов через REST gateway; результаты группируются
+по размеру набора и числу VU.
 
 Оба скрипта бенчмарка автоматически обновляют сводные CSV и `results/comparison.csv`
 после теста, а также CSV-источники для графиков `results/comparison-throughput.csv`
@@ -78,3 +81,27 @@ throughput и p50 между ЛР1 и последним доступным пр
 30 секунд. Обычный
 `docker compose up -d --build` не запускает Grafana, чтобы не добавлять мониторинговую
 нагрузку во время замеров. Для существующих результатов CSV уже подготовлен.
+
+## ЛР3: gRPC для внутренних вызовов TagScan
+
+Внешний `POST/GET /api/scans` остаётся REST API. Для переключения внутреннего
+вызова основного приложения используйте:
+
+```bash
+TAGSCAN_TRANSPORT=grpc docker compose up -d --no-deps --force-recreate app
+# вернуть режим REST
+TAGSCAN_TRANSPORT=rest docker compose up -d --no-deps --force-recreate app
+```
+
+gRPC endpoint TagScan доступен локально на `localhost:9090`; REST endpoint
+сервиса — на `localhost:8081`. Полный сравнительный прогон потокового получения
+сканов (REST/gRPC напрямую и через REST gateway; 10, 1 000 и 10 000 записей;
+1 и 4 VU) запускается так:
+
+```bash
+bash loadtest/run_grpc_comparison.sh
+```
+
+Скрипт сохраняет сводку и статистику контейнеров в `results/lab3-grpc/`,
+удаляет созданные им строки и возвращает gateway к REST при завершении. На время
+замеров не запускайте Grafana. Подробности решения и выводы: [отчёт ЛР3](documents/lab3_report.md).

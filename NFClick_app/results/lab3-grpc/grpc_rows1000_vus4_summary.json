@@ -1,0 +1,103 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "gRPC stream returned records": {
+                "passes": 40,
+                "fails": 0,
+                "name": "gRPC stream returned records",
+                "path": "::gRPC stream returned records",
+                "id": "92c9c4570af4325900ac0a2b86f95b09"
+            }
+        }
+    },
+    "metrics": {
+        "grpc_streams_msgs_sent": {
+            "count": 40,
+            "rate": 8.247471995193374
+        },
+        "data_sent": {
+            "count": 6101,
+            "rate": 1257.9456660668693
+        },
+        "transport_payload_bytes": {
+            "p(99)": 71000,
+            "max": 71000,
+            "avg": 71000,
+            "med": 71000,
+            "p(95)": 71000
+        },
+        "vus_max": {
+            "max": 4,
+            "value": 4,
+            "min": 4
+        },
+        "grpc_streams": {
+            "count": 40,
+            "rate": 8.247471995193374
+        },
+        "transport_rows": {
+            "p(99)": 1000,
+            "max": 1000,
+            "avg": 1000,
+            "med": 1000,
+            "p(95)": 1000
+        },
+        "grpc_req_duration": {
+            "avg": 479.90467390000015,
+            "med": 407.4943745,
+            "p(95)": 801.47414105,
+            "p(99)": 1057.6636263799999,
+            "max": 1214.66825
+        },
+        "first_call_latency_ms": {
+            "max": 639,
+            "avg": 510.25,
+            "med": 535.5,
+            "p(95)": 623.85,
+            "p(99)": 635.97
+        },
+        "vus": {
+            "value": 4,
+            "min": 4,
+            "max": 4
+        },
+        "checks": {
+            "passes": 40,
+            "fails": 0,
+            "thresholds": {
+                "rate==1": false
+            },
+            "value": 1
+        },
+        "data_received": {
+            "rate": 586727.0134192555,
+            "count": 2845609
+        },
+        "iterations": {
+            "rate": 8.247471995193374,
+            "count": 40
+        },
+        "grpc_streams_msgs_received": {
+            "count": 40000,
+            "rate": 8247.471995193373
+        },
+        "transport_latency_ms": {
+            "med": 413,
+            "p(95)": 804.5,
+            "p(99)": 1060.4399999999998,
+            "max": 1218,
+            "avg": 484.475
+        },
+        "iteration_duration": {
+            "avg": 484.5304625249999,
+            "med": 413.3053545,
+            "p(95)": 804.5133976,
+            "p(99)": 1060.6213318699997,
+            "max": 1218.154292
+        }
+    }
+}

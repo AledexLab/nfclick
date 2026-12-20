@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package nfclick.tagscan.v1;
+
+option java_multiple_files = true;
+option java_package = "com.nfclick.tagscan.grpc.v1legacy";
+option java_outer_classname = "LegacyTagScanProtocol";
+
+message RegisterScanRequest {
+  string tag_uid = 1;
+  string device_id = 2;
+  string idempotency_key = 3;
+  string request_id = 4;
+}

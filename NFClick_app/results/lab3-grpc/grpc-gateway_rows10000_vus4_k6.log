@@ -1,0 +1,79 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: loadtest/measure_tagscan_protocols.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 4 max VUs, 15m30s max duration (incl. graceful stop):
+              * protocol_comparison: 40 iterations shared among 4 VUs (maxDuration: 15m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 4/4 VUs, 2 complete and 0 interrupted iterations
+protocol_comparison   [   5% ] 4 VUs  00m01.0s/15m0s  02/40 shared iters
+
+running (00m02.0s), 4/4 VUs, 7 complete and 0 interrupted iterations
+protocol_comparison   [  18% ] 4 VUs  00m02.0s/15m0s  07/40 shared iters
+
+running (00m03.0s), 4/4 VUs, 13 complete and 0 interrupted iterations
+protocol_comparison   [  32% ] 4 VUs  00m03.0s/15m0s  13/40 shared iters
+
+running (00m04.0s), 4/4 VUs, 18 complete and 0 interrupted iterations
+protocol_comparison   [  45% ] 4 VUs  00m04.0s/15m0s  18/40 shared iters
+
+running (00m05.0s), 4/4 VUs, 24 complete and 0 interrupted iterations
+protocol_comparison   [  60% ] 4 VUs  00m05.0s/15m0s  24/40 shared iters
+
+running (00m06.0s), 4/4 VUs, 30 complete and 0 interrupted iterations
+protocol_comparison   [  75% ] 4 VUs  00m06.0s/15m0s  30/40 shared iters
+
+running (00m07.0s), 4/4 VUs, 36 complete and 0 interrupted iterations
+protocol_comparison   [  90% ] 4 VUs  00m07.0s/15m0s  36/40 shared iters
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 40      5.352631/s
+    checks_succeeded...: 100.00% 40 out of 40
+    checks_failed......: 0.00%   0 out of 40
+
+    ✓ REST returns 200
+
+    CUSTOM
+    first_call_latency_ms..........: avg=971.5ms  med=985.5ms  p(95)=1.03s    p(99)=1.03s   max=1.03s  
+    transport_latency_ms...........: avg=716.32ms med=674.5ms  p(95)=972.04ms p(99)=1.03s   max=1.03s  
+    transport_payload_bytes........: avg=1170001  med=1170001  p(95)=1170001  p(99)=1170001 max=1170001
+    transport_rows.................: avg=10000    med=10000    p(95)=10000    p(99)=10000   max=10000  
+
+    HTTP
+    http_req_duration..............: avg=715.95ms med=674.28ms p(95)=972.13ms p(99)=1.03s   max=1.03s  
+      { expected_response:true }...: avg=715.95ms med=674.28ms p(95)=972.13ms p(99)=1.03s   max=1.03s  
+    http_req_failed................: 0.00%  0 out of 40
+    http_reqs......................: 40     5.352631/s
+
+    EXECUTION
+    iteration_duration.............: avg=727.6ms  med=686.68ms p(95)=983.32ms p(99)=1.04s   max=1.04s  
+    iterations.....................: 40     5.352631/s
+    vus............................: 4      min=4       max=4
+    vus_max........................: 4      min=4       max=4
+
+    NETWORK
+    data_received..................: 47 MB  6.3 MB/s
+    data_sent......................: 3.2 kB 423 B/s
+
+
+
+
+running (00m07.5s), 0/4 VUs, 40 complete and 0 interrupted iterations
+protocol_comparison ✓ [ 100% ] 4 VUs  00m07.5s/15m0s  40/40 shared iters

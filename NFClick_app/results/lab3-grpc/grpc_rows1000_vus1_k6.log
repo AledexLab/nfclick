@@ -1,0 +1,61 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: loadtest/measure_tagscan_protocols.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 15m30s max duration (incl. graceful stop):
+              * protocol_comparison: 10 iterations shared among 1 VUs (maxDuration: 15m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 1/1 VUs, 3 complete and 0 interrupted iterations
+protocol_comparison   [  30% ] 1 VUs  00m01.0s/15m0s  03/10 shared iters
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 10      5.263407/s
+    checks_succeeded...: 100.00% 10 out of 10
+    checks_failed......: 0.00%   0 out of 10
+
+    ✓ gRPC stream returned records
+
+    CUSTOM
+    first_call_latency_ms........: avg=290ms    med=290ms    p(95)=290ms    p(99)=290ms    max=290ms   
+    transport_latency_ms.........: avg=190ms    med=155ms    p(95)=354.54ms p(99)=383.71ms max=391ms   
+    transport_payload_bytes......: avg=71000    med=71000    p(95)=71000    p(99)=71000    max=71000   
+    transport_rows...............: avg=1000     med=1000     p(95)=1000     p(99)=1000     max=1000    
+
+    EXECUTION
+    iteration_duration...........: avg=189.97ms med=155.65ms p(95)=354.49ms p(99)=383.9ms  max=391.25ms
+    iterations...................: 10     5.263407/s
+    vus..........................: 1      min=1         max=1
+    vus_max......................: 1      min=1         max=1
+
+    NETWORK
+    data_received................: 713 kB 375 kB/s
+    data_sent....................: 1.9 kB 1.0 kB/s
+
+    GRPC
+    grpc_req_duration............: avg=183.42ms med=154.09ms p(95)=353.45ms p(99)=383.07ms max=390.47ms
+    grpc_streams.................: 10     5.263407/s
+    grpc_streams_msgs_received...: 10000  5263.407214/s
+    grpc_streams_msgs_sent.......: 10     5.263407/s
+
+
+
+
+running (00m01.9s), 0/1 VUs, 10 complete and 0 interrupted iterations
+protocol_comparison ✓ [ 100% ] 1 VUs  00m01.9s/15m0s  10/10 shared iters

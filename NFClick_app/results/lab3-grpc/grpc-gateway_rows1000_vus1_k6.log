@@ -1,0 +1,56 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: loadtest/measure_tagscan_protocols.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 15m30s max duration (incl. graceful stop):
+              * protocol_comparison: 10 iterations shared among 1 VUs (maxDuration: 15m0s, gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 10      12.528644/s
+    checks_succeeded...: 100.00% 10 out of 10
+    checks_failed......: 0.00%   0 out of 10
+
+    ✓ REST returns 200
+
+    CUSTOM
+    first_call_latency_ms..........: avg=94ms    med=94ms    p(95)=94ms     p(99)=94ms     max=94ms    
+    transport_latency_ms...........: avg=77.8ms  med=67ms    p(95)=143.49ms p(99)=175.9ms  max=184ms   
+    transport_payload_bytes........: avg=117001  med=117001  p(95)=117001   p(99)=117001   max=117001  
+    transport_rows.................: avg=1000    med=1000    p(95)=1000     p(99)=1000     max=1000    
+
+    HTTP
+    http_req_duration..............: avg=77.47ms med=67.03ms p(95)=142.51ms p(99)=176.05ms max=184.44ms
+      { expected_response:true }...: avg=77.47ms med=67.03ms p(95)=142.51ms p(99)=176.05ms max=184.44ms
+    http_req_failed................: 0.00%  0 out of 10
+    http_reqs......................: 10     12.528644/s
+
+    EXECUTION
+    iteration_duration.............: avg=79.79ms med=68.54ms p(95)=145.49ms p(99)=178.49ms max=186.75ms
+    iterations.....................: 10     12.528644/s
+
+    NETWORK
+    data_received..................: 1.2 MB 1.5 MB/s
+    data_sent......................: 790 B  990 B/s
+
+
+
+
+running (00m00.8s), 0/1 VUs, 10 complete and 0 interrupted iterations
+protocol_comparison ✓ [ 100% ] 1 VUs  00m00.8s/15m0s  10/10 shared iters

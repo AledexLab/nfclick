@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package nfclick.tagscan.v1;
+
+option java_multiple_files = true;
+option java_package = "com.nfclick.tagscan.grpc.v1";
+option java_outer_classname = "TagScanProtocol";
+
+service TagScanTransport {
+  rpc RegisterScan(RegisterScanRequest) returns (RegisterScanResponse);
+  rpc StreamScans(StreamScansRequest) returns (stream ScanRecord);
+}
+
+message RegisterScanRequest {
+  string tag_uid = 1;
+  string device_id = 2;
+  string idempotency_key = 3;
+  string request_id = 4;
+  optional string source = 5;
+}
+
+message RegisterScanResponse {
+  ScanRecord scan = 1;
+}
+
+message StreamScansRequest {
+  string request_id = 1;
+}
+
+message ScanRecord {
+  int64 scan_id = 1;
+  string tag_uid = 2;
+  string device_id = 3;
+  string scan_date = 4;
+}

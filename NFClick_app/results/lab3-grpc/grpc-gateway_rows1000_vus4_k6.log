@@ -1,0 +1,61 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: loadtest/measure_tagscan_protocols.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 4 max VUs, 15m30s max duration (incl. graceful stop):
+              * protocol_comparison: 40 iterations shared among 4 VUs (maxDuration: 15m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 4/4 VUs, 28 complete and 0 interrupted iterations
+protocol_comparison   [  70% ] 4 VUs  00m01.0s/15m0s  28/40 shared iters
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 40      30.469644/s
+    checks_succeeded...: 100.00% 40 out of 40
+    checks_failed......: 0.00%   0 out of 40
+
+    ✓ REST returns 200
+
+    CUSTOM
+    first_call_latency_ms..........: avg=218.25ms med=219ms    p(95)=219.85ms p(99)=219.97ms max=220ms   
+    transport_latency_ms...........: avg=126.62ms med=119ms    p(95)=219ms    p(99)=219.61ms max=220ms   
+    transport_payload_bytes........: avg=117001   med=117001   p(95)=117001   p(99)=117001   max=117001  
+    transport_rows.................: avg=1000     med=1000     p(95)=1000     p(99)=1000     max=1000    
+
+    HTTP
+    http_req_duration..............: avg=126.14ms med=119.09ms p(95)=214.65ms p(99)=215.02ms max=215.24ms
+      { expected_response:true }...: avg=126.14ms med=119.09ms p(95)=214.65ms p(99)=215.02ms max=215.24ms
+    http_req_failed................: 0.00%  0 out of 40
+    http_reqs......................: 40     30.469644/s
+
+    EXECUTION
+    iteration_duration.............: avg=128.56ms med=120.55ms p(95)=220.02ms p(99)=221.99ms max=222.17ms
+    iterations.....................: 40     30.469644/s
+    vus............................: 4      min=4       max=4
+    vus_max........................: 4      min=4       max=4
+
+    NETWORK
+    data_received..................: 4.7 MB 3.6 MB/s
+    data_sent......................: 3.2 kB 2.4 kB/s
+
+
+
+
+running (00m01.3s), 0/4 VUs, 40 complete and 0 interrupted iterations
+protocol_comparison ✓ [ 100% ] 4 VUs  00m01.3s/15m0s  40/40 shared iters

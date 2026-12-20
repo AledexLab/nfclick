@@ -34,7 +34,11 @@ services:
       SPRING_JPA_OPEN_IN_VIEW: "false"
       TAGSCAN_BASE_URL: http://tagscan-service:8081
       TAGSCAN_CONNECT_TIMEOUT: 250ms
-      TAGSCAN_READ_TIMEOUT: 1000ms
+      TAGSCAN_READ_TIMEOUT: ${TAGSCAN_READ_TIMEOUT:-3000ms}
+      TAGSCAN_TRANSPORT: ${TAGSCAN_TRANSPORT:-rest}
+      TAGSCAN_GRPC_HOST: tagscan-service
+      TAGSCAN_GRPC_PORT: 9090
+      TAGSCAN_GRPC_DEADLINE: ${TAGSCAN_GRPC_DEADLINE:-3000ms}
     ports:
       - "8080:8080"
     deploy:
@@ -61,6 +65,7 @@ services:
       SERVER_PORT: 8081
     ports:
       - "8081:8081"
+      - "127.0.0.1:9090:9090"
     deploy:
       resources:
         limits:
@@ -74,6 +79,8 @@ services:
       - ./results/comparison.csv:/usr/share/nginx/html/comparison.csv:ro
       - ./results/comparison-throughput.csv:/usr/share/nginx/html/comparison-throughput.csv:ro
       - ./results/comparison-p50.csv:/usr/share/nginx/html/comparison-p50.csv:ro
+      - ./results/lab3-grpc/grafana-throughput.csv:/usr/share/nginx/html/lab3-throughput.csv:ro
+      - ./results/lab3-grpc/grafana-p50.csv:/usr/share/nginx/html/lab3-p50.csv:ro
 
   grafana:
     image: grafana/grafana:12.2.1

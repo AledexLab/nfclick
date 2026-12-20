@@ -12,6 +12,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
         "com.nfclick.tagscan.application.service",
         "com.nfclick.tagscan.application.port",
         "com.nfclick.tagscan.infrastructure.http",
+        "com.nfclick.tagscan.infrastructure.grpc",
         "com.nfclick.tagscan.presentation"
 })
 @EntityScan(basePackages = {

@@ -1,0 +1,64 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: loadtest/measure_tagscan_protocols.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 15m30s max duration (incl. graceful stop):
+              * protocol_comparison: 10 iterations shared among 1 VUs (maxDuration: 15m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 1/1 VUs, 4 complete and 0 interrupted iterations
+protocol_comparison   [  40% ] 1 VUs  00m01.0s/15m0s  04/10 shared iters
+
+running (00m02.0s), 1/1 VUs, 9 complete and 0 interrupted iterations
+protocol_comparison   [  90% ] 1 VUs  00m02.0s/15m0s  09/10 shared iters
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 10      4.992339/s
+    checks_succeeded...: 100.00% 10 out of 10
+    checks_failed......: 0.00%   0 out of 10
+
+    ✓ REST returns 200
+
+    CUSTOM
+    first_call_latency_ms..........: avg=172ms    med=172ms    p(95)=172ms    p(99)=172ms    max=172ms   
+    transport_latency_ms...........: avg=188.2ms  med=187.5ms  p(95)=281.95ms p(99)=285.19ms max=286ms   
+    transport_payload_bytes........: avg=1170001  med=1170001  p(95)=1170001  p(99)=1170001  max=1170001 
+    transport_rows.................: avg=10000    med=10000    p(95)=10000    p(99)=10000    max=10000   
+
+    HTTP
+    http_req_duration..............: avg=187.76ms med=187.68ms p(95)=281.37ms p(99)=284.59ms max=285.39ms
+      { expected_response:true }...: avg=187.76ms med=187.68ms p(95)=281.37ms p(99)=284.59ms max=285.39ms
+    http_req_failed................: 0.00% 0 out of 10
+    http_reqs......................: 10    4.992339/s
+
+    EXECUTION
+    iteration_duration.............: avg=200.27ms med=201.67ms p(95)=296.14ms p(99)=302.2ms  max=303.72ms
+    iterations.....................: 10    4.992339/s
+    vus............................: 1     min=1       max=1
+    vus_max........................: 1     min=1       max=1
+
+    NETWORK
+    data_received..................: 12 MB 5.8 MB/s
+    data_sent......................: 790 B 394 B/s
+
+
+
+
+running (00m02.0s), 0/1 VUs, 10 complete and 0 interrupted iterations
+protocol_comparison ✓ [ 100% ] 1 VUs  00m02.0s/15m0s  10/10 shared iters

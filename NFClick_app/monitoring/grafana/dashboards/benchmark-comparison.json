@@ -257,6 +257,172 @@
       ],
       "title": "Latency p50: ЛР1 vs ЛР2 (последний прогон)",
       "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "nfclick-results"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 22
+      },
+      "id": 4,
+      "options": {
+        "barRadius": 0,
+        "barWidth": 0.97,
+        "groupWidth": 0.7,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "orientation": "vertical",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "xField": "dataset_vu"
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "dataset_vu",
+              "text": "Размер набора / VU",
+              "type": "string"
+            },
+            {
+              "selector": "rest",
+              "text": "REST direct",
+              "type": "number"
+            },
+            {
+              "selector": "grpc",
+              "text": "gRPC direct",
+              "type": "number"
+            },
+            {
+              "selector": "rest_gateway",
+              "text": "REST gateway",
+              "type": "number"
+            },
+            {
+              "selector": "grpc_gateway",
+              "text": "gRPC gateway",
+              "type": "number"
+            }
+          ],
+          "csv_options": {
+            "delimiter": ",",
+            "skip_empty_lines": true
+          },
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "source": "url",
+          "type": "csv",
+          "url": "http://benchmark-results/lab3-throughput.csv",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "ЛР3: throughput — REST и gRPC",
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "nfclick-results"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 22
+      },
+      "id": 5,
+      "options": {
+        "barRadius": 0,
+        "barWidth": 0.97,
+        "groupWidth": 0.7,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "orientation": "vertical",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "xField": "dataset_vu"
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "dataset_vu",
+              "text": "Размер набора / VU",
+              "type": "string"
+            },
+            {
+              "selector": "rest",
+              "text": "REST direct",
+              "type": "number"
+            },
+            {
+              "selector": "grpc",
+              "text": "gRPC direct",
+              "type": "number"
+            },
+            {
+              "selector": "rest_gateway",
+              "text": "REST gateway",
+              "type": "number"
+            },
+            {
+              "selector": "grpc_gateway",
+              "text": "gRPC gateway",
+              "type": "number"
+            }
+          ],
+          "csv_options": {
+            "delimiter": ",",
+            "skip_empty_lines": true
+          },
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "source": "url",
+          "type": "csv",
+          "url": "http://benchmark-results/lab3-p50.csv",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "ЛР3: latency p50 — REST и gRPC",
+      "type": "barchart"
     }
   ],
   "refresh": "30s",
@@ -276,5 +442,5 @@
   "timezone": "browser",
   "title": "NFClick benchmark comparison",
   "uid": "nfclick-benchmark-comparison",
-  "version": 2
+  "version": 3
 }

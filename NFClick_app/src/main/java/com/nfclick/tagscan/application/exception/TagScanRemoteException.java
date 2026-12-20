@@ -6,7 +6,11 @@ public class TagScanRemoteException extends RuntimeException {
     private final String responseBody;
 
     public TagScanRemoteException(int statusCode, String message, String responseBody) {
-        super(message);
+        this(statusCode, message, responseBody, null);
+    }
+
+    public TagScanRemoteException(int statusCode, String message, String responseBody, Throwable cause) {
+        super(message, cause);
         this.statusCode = statusCode;
         this.responseBody = responseBody;
     }

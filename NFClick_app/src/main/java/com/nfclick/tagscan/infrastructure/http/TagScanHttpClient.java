@@ -3,6 +3,7 @@ package com.nfclick.tagscan.infrastructure.http;
 import com.nfclick.tagscan.application.exception.TagScanRemoteException;
 import com.nfclick.tagscan.application.port.TagScanGateway;
 import com.nfclick.tagscan.domain.model.TagScan;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpStatus;
@@ -20,6 +21,7 @@ import java.util.concurrent.TimeoutException;
 
 @Component
 @Profile("!tagscan-service")
+@ConditionalOnProperty(prefix = "tagscan", name = "transport", havingValue = "rest", matchIfMissing = true)
 public class TagScanHttpClient implements TagScanGateway {
 
     private static final String REQUEST_ID_HEADER = RequestIdFilter.REQUEST_ID_HEADER;

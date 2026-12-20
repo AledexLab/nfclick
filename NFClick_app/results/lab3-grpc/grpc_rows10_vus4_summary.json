@@ -1,0 +1,103 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "gRPC stream returned records": {
+                "id": "92c9c4570af4325900ac0a2b86f95b09",
+                "passes": 40,
+                "fails": 0,
+                "name": "gRPC stream returned records",
+                "path": "::gRPC stream returned records"
+            }
+        }
+    },
+    "metrics": {
+        "grpc_streams_msgs_sent": {
+            "count": 40,
+            "rate": 38.591264481371994
+        },
+        "grpc_streams": {
+            "count": 40,
+            "rate": 38.591264481371994
+        },
+        "vus_max": {
+            "value": 4,
+            "min": 4,
+            "max": 4
+        },
+        "iteration_duration": {
+            "p(99)": 199.08837139,
+            "max": 199.903666,
+            "avg": 103.47971762499999,
+            "med": 100.3557495,
+            "p(95)": 196.31398815
+        },
+        "checks": {
+            "passes": 40,
+            "fails": 0,
+            "thresholds": {
+                "rate==1": false
+            },
+            "value": 1
+        },
+        "vus": {
+            "value": 4,
+            "min": 4,
+            "max": 4
+        },
+        "data_sent": {
+            "count": 3818,
+            "rate": 3683.536194746957
+        },
+        "transport_payload_bytes": {
+            "p(95)": 710,
+            "p(99)": 710,
+            "max": 710,
+            "avg": 710,
+            "med": 710
+        },
+        "first_call_latency_ms": {
+            "med": 36,
+            "p(95)": 37,
+            "p(99)": 37,
+            "max": 37,
+            "avg": 35
+        },
+        "grpc_streams_msgs_received": {
+            "count": 400,
+            "rate": 385.9126448137199
+        },
+        "data_received": {
+            "count": 31019,
+            "rate": 29926.560823691947
+        },
+        "transport_latency_ms": {
+            "avg": 103.375,
+            "med": 99.5,
+            "p(95)": 196.1,
+            "p(99)": 198.61,
+            "max": 199
+        },
+        "grpc_req_duration": {
+            "p(99)": 198.87239087999998,
+            "max": 199.701417,
+            "avg": 102.14627402499998,
+            "med": 99.99697900000001,
+            "p(95)": 196.1224066
+        },
+        "iterations": {
+            "count": 40,
+            "rate": 38.591264481371994
+        },
+        "transport_rows": {
+            "max": 10,
+            "avg": 10,
+            "med": 10,
+            "p(95)": 10,
+            "p(99)": 10
+        }
+    }
+}

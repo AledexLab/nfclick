@@ -1,0 +1,103 @@
+{
+    "metrics": {
+        "grpc_streams": {
+            "count": 10,
+            "rate": 6.322255477286032
+        },
+        "vus_max": {
+            "min": 1,
+            "max": 1,
+            "value": 1
+        },
+        "transport_payload_bytes": {
+            "avg": 710,
+            "med": 710,
+            "p(95)": 710,
+            "p(99)": 710,
+            "max": 710
+        },
+        "iterations": {
+            "count": 10,
+            "rate": 6.322255477286032
+        },
+        "grpc_req_duration": {
+            "max": 596.075542,
+            "avg": 108.401029,
+            "med": 89.0635415,
+            "p(95)": 370.3639421499998,
+            "p(99)": 550.93322203
+        },
+        "grpc_streams_msgs_sent": {
+            "count": 10,
+            "rate": 6.322255477286032
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "transport_latency_ms": {
+            "avg": 158,
+            "med": 89,
+            "p(95)": 642.7999999999996,
+            "p(99)": 1001.3599999999999,
+            "max": 1091
+        },
+        "data_received": {
+            "count": 7889,
+            "rate": 4987.627346030951
+        },
+        "checks": {
+            "passes": 10,
+            "fails": 0,
+            "thresholds": {
+                "rate==1": false
+            },
+            "value": 1
+        },
+        "transport_rows": {
+            "med": 10,
+            "p(95)": 10,
+            "p(99)": 10,
+            "max": 10,
+            "avg": 10
+        },
+        "iteration_duration": {
+            "med": 89.287146,
+            "p(95)": 642.9805809499995,
+            "p(99)": 1001.8263161899998,
+            "max": 1091.53775,
+            "avg": 158.14500409999994
+        },
+        "first_call_latency_ms": {
+            "p(95)": 1091,
+            "p(99)": 1091,
+            "max": 1091,
+            "avg": 1091,
+            "med": 1091
+        },
+        "data_sent": {
+            "count": 978,
+            "rate": 618.316585678574
+        },
+        "grpc_streams_msgs_received": {
+            "count": 100,
+            "rate": 63.22255477286033
+        }
+    },
+    "root_group": {
+        "groups": {},
+        "checks": {
+            "gRPC stream returned records": {
+                "name": "gRPC stream returned records",
+                "path": "::gRPC stream returned records",
+                "id": "92c9c4570af4325900ac0a2b86f95b09",
+                "passes": 10,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+}
