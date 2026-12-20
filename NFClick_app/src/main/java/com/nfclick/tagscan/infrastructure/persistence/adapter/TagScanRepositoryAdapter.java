@@ -4,13 +4,15 @@ import com.nfclick.tagscan.domain.model.TagScan;
 import com.nfclick.tagscan.domain.repository.TagScanRepository;
 import com.nfclick.tagscan.infrastructure.persistence.entity.TagScanEntity;
 import com.nfclick.tagscan.infrastructure.persistence.springdata.TagScanJPARepository;
+import com.nfclick.tagscan.domain.exception.IdempotencyConflictException;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-//@Profile("!inmemory")
 @Repository
+@Profile("tagscan-service & !inmemory")
 public class TagScanRepositoryAdapter implements TagScanRepository {
 
     private final TagScanJPARepository repository;
@@ -26,14 +28,20 @@ public class TagScanRepositoryAdapter implements TagScanRepository {
     }
 
     @Override
-    public TagScan saveScan(TagScan tagScan) {
-        TagScanEntity entity = new TagScanEntity(
+    @Transactional
+    public TagScan saveScan(TagScan tagScan, String idempotencyKey) {
+        repository.insertIfAbsent(
                 tagScan.getTagUid(),
                 tagScan.getDeviceId(),
-                tagScan.getScanDate()
+                tagScan.getScanDate(),
+                idempotencyKey
         );
-
-        TagScanEntity saved = repository.save(entity);   // здесь появляется scan_id
+        TagScanEntity saved = repository.findByIdempotencyKey(idempotencyKey)
+                .orElseThrow(() -> new IllegalStateException("Persisted scan was not found after insert."));
+        if (!saved.getTagUid().equals(tagScan.getTagUid())
+                || !saved.getDeviceId().equals(tagScan.getDeviceId())) {
+            throw new IdempotencyConflictException();
+        }
         return toDomain(saved);
     }
 

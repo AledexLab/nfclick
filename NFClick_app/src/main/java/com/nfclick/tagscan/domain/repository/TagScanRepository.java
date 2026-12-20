@@ -9,6 +9,6 @@ import java.util.List;
 
 public interface TagScanRepository {
 
-    TagScan saveScan(TagScan tagScan);
+    TagScan saveScan(TagScan tagScan, String idempotencyKey);
     List<TagScan> getAllScans();
 }

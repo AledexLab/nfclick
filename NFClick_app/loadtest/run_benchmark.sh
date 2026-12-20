@@ -21,4 +21,5 @@ for PAIR in "S1:$R1" "S2:$R2" "S3:$R3"; do
     sleep 5
   done
 done
+python3 loadtest/summarize.py "$OUT" 60
 echo "Готово: $OUT"

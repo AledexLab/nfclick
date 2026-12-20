@@ -21,14 +21,19 @@ public class TagScanEntity {
 
     private LocalDateTime scan_date;
 
+    @Column(name = "idempotency_key", unique = true, length = 128)
+    private String idempotencyKey;
+
     public TagScanEntity(
             String tag_uid,
             String device_id,
-            LocalDateTime scan_date
+            LocalDateTime scan_date,
+            String idempotencyKey
     ) {
         this.tag_uid = tag_uid;
         this.device_id = device_id;
         this.scan_date = scan_date;
+        this.idempotencyKey = idempotencyKey;
     }
 
     protected TagScanEntity() {}
@@ -37,5 +42,6 @@ public class TagScanEntity {
     public String getTagUid() {return tag_uid;};
     public String getDeviceId() {return device_id;};
     public LocalDateTime getScanDate() {return scan_date;};
+    public String getIdempotencyKey() {return idempotencyKey;}
 
 }

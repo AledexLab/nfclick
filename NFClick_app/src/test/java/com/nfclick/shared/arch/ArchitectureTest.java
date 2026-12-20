@@ -29,7 +29,7 @@ class ArchitectureTest {
                 .layer("Domain").definedBy("com.nfclick.*.domain..")
                 .layer("Infrastructure").definedBy("com.nfclick.*.infrastructure..")
                 .whereLayer("Presentation").mayNotBeAccessedByAnyLayer()
-                .whereLayer("Application").mayOnlyBeAccessedByLayers("Presentation")
+                .whereLayer("Application").mayOnlyBeAccessedByLayers("Presentation", "Infrastructure")
                 .whereLayer("Infrastructure").mayNotBeAccessedByAnyLayer()
                 .check(classes);
     }

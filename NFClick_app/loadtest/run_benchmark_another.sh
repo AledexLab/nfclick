@@ -22,4 +22,5 @@ for S in S1 S2 S3; do
     done
   done
 done
+python3 loadtest/summarize.py "$OUT" 15
 echo "Готово: $OUT"

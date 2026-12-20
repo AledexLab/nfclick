@@ -1,0 +1,280 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "nfclick-results"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 10
+      },
+      "id": 1,
+      "options": {
+        "cellHeight": "sm",
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "benchmark",
+              "text": "Benchmark",
+              "type": "string"
+            },
+            {
+              "selector": "scenario",
+              "text": "Scenario",
+              "type": "string"
+            },
+            {
+              "selector": "target_rps",
+              "text": "Target RPS",
+              "type": "number"
+            },
+            {
+              "selector": "throughput",
+              "text": "Throughput (req/s)",
+              "type": "number"
+            },
+            {
+              "selector": "p50_ms",
+              "text": "p50 (ms)",
+              "type": "number"
+            },
+            {
+              "selector": "p95_ms",
+              "text": "p95 (ms)",
+              "type": "number"
+            },
+            {
+              "selector": "p99_ms",
+              "text": "p99 (ms)",
+              "type": "number"
+            },
+            {
+              "selector": "error_pct",
+              "text": "Errors (%)",
+              "type": "number"
+            }
+          ],
+          "csv_options": {
+            "delimiter": ",",
+            "skip_empty_lines": true
+          },
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "source": "url",
+          "type": "csv",
+          "url": "http://benchmark-results/comparison.csv",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Сравнение результатов нагрузочных тестов",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "nfclick-results"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "barRadius": 0,
+        "barWidth": 0.97,
+        "groupWidth": 0.7,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "orientation": "vertical",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "xField": "scenario"
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "scenario",
+              "text": "Scenario",
+              "type": "string"
+            },
+            {
+              "selector": "lab1",
+              "text": "ЛР1",
+              "type": "number"
+            },
+            {
+              "selector": "lab2",
+              "text": "ЛР2",
+              "type": "number"
+            }
+          ],
+          "csv_options": {
+            "delimiter": ",",
+            "skip_empty_lines": true
+          },
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "source": "url",
+          "type": "csv",
+          "url": "http://benchmark-results/comparison-throughput.csv",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Throughput: ЛР1 vs ЛР2 (последний прогон)",
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "nfclick-results"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "id": 3,
+      "options": {
+        "barRadius": 0,
+        "barWidth": 0.97,
+        "groupWidth": 0.7,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "orientation": "vertical",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "xField": "scenario"
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "scenario",
+              "text": "Scenario",
+              "type": "string"
+            },
+            {
+              "selector": "lab1",
+              "text": "ЛР1",
+              "type": "number"
+            },
+            {
+              "selector": "lab2",
+              "text": "ЛР2",
+              "type": "number"
+            }
+          ],
+          "csv_options": {
+            "delimiter": ",",
+            "skip_empty_lines": true
+          },
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "source": "url",
+          "type": "csv",
+          "url": "http://benchmark-results/comparison-p50.csv",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Latency p50: ЛР1 vs ЛР2 (последний прогон)",
+      "type": "barchart"
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 41,
+  "tags": [
+    "nfclick",
+    "benchmark"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "NFClick benchmark comparison",
+  "uid": "nfclick-benchmark-comparison",
+  "version": 2
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""python3 loadtest/summarize.py results/lab0-baseline [DURATION_сек=60]  -> results_table.md + results_table.csv"""
-import json, glob, os, re, sys, statistics as st
+"""python3 loadtest/summarize.py results/lab0-baseline [DURATION_сек=60]"""
+import csv, json, glob, os, re, sys, statistics as st
 from collections import defaultdict
 
 d = sys.argv[1]
@@ -30,14 +30,66 @@ def med(v): return st.median(v)
 def rng(v): return f"{min(v):.1f}-{max(v):.1f}"
 rows = ["| Сценарий | RPS цель | Throughput, req/s | p50, мс | p95, мс | p99, мс | Ошибки, % |",
         "|---|---|---|---|---|---|---|"]
-csv = ["scenario,target_rps,throughput,p50_ms,p95_ms,p99_ms,error_pct"]
+csv_rows = ["scenario,target_rps,throughput,p50_ms,p95_ms,p99_ms,error_pct"]
 for (s, rps) in sorted(groups):
     r = groups[(s, rps)]
     g = lambda k: [x[k] for x in r]
     rows.append(f"| {s} | {rps} | {med(g('throughput')):.0f} | {med(g('p50')):.1f} | "
                 f"{med(g('p95')):.1f} | {med(g('p99')):.1f} | "
                 f"{med(g('err')):.2f} |")
-    csv.append(f"{s},{rps},{med(g('throughput')):.1f},{med(g('p50')):.2f},{med(g('p95')):.2f},{med(g('p99')):.2f},{med(g('err')):.3f}")
+    csv_rows.append(f"{s},{rps},{med(g('throughput')):.1f},{med(g('p50')):.2f},{med(g('p95')):.2f},{med(g('p99')):.2f},{med(g('err')):.3f}")
 open(os.path.join(d, "results_table.md"), "w").write("\n".join(rows) + "\n")
-open(os.path.join(d, "results_table.csv"), "w").write("\n".join(csv) + "\n")
+open(os.path.join(d, "results_table.csv"), "w").write("\n".join(csv_rows) + "\n")
+
+results_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
+comparison_path = os.path.join(results_dir, "comparison.csv")
+comparison_columns = ["benchmark", "scenario", "target_rps", "throughput", "p50_ms",
+                      "p95_ms", "p99_ms", "error_pct"]
+with open(comparison_path, "w", newline="") as comparison_file:
+    writer = csv.DictWriter(comparison_file, fieldnames=comparison_columns)
+    writer.writeheader()
+    comparison_data = []
+    for table_path in sorted(glob.glob(os.path.join(results_dir, "*", "results_table.csv"))):
+        benchmark = os.path.basename(os.path.dirname(table_path))
+        with open(table_path, newline="") as table_file:
+            for result in csv.DictReader(table_file):
+                row = {"benchmark": benchmark, **result}
+                writer.writerow(row)
+                comparison_data.append(row)
+
+lab2_benchmarks = {
+    row["benchmark"] for row in comparison_data
+    if row["benchmark"].startswith("lab2-rest")
+}
+
+def lab2_priority(benchmark):
+    match = re.fullmatch(r"lab2-rest-rerun(\d+)", benchmark)
+    if match:
+        return (2, int(match.group(1)))
+    return (1, 0) if benchmark == "lab2-rest" else (0, 0)
+
+latest_lab2 = max(lab2_benchmarks, key=lab2_priority) if lab2_benchmarks else None
+lab1_by_scenario = {
+    row["scenario"]: row for row in comparison_data
+    if row["benchmark"] == "lab1-modular-monolith"
+}
+lab2_by_scenario = {
+    row["scenario"]: row for row in comparison_data
+    if row["benchmark"] == latest_lab2
+}
+
+def write_chart_data(filename, metric):
+    with open(os.path.join(results_dir, filename), "w", newline="") as chart_file:
+        writer = csv.writer(chart_file)
+        writer.writerow(["scenario", "lab1", "lab2"])
+        for scenario in ("S1", "S2", "S3"):
+            writer.writerow([
+                scenario,
+                lab1_by_scenario.get(scenario, {}).get(metric, ""),
+                lab2_by_scenario.get(scenario, {}).get(metric, ""),
+            ])
+
+write_chart_data("comparison-throughput.csv", "throughput")
+write_chart_data("comparison-p50.csv", "p50_ms")
+
 print("\n".join(rows))

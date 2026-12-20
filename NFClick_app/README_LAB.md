@@ -14,10 +14,67 @@ Baseline не изменять: следующие лабораторные на
 
 
 ./loadtest/run_benchmark.sh lab0-baseline 790 420 730 1000000 3
-python3 loadtest/summarize.py results/lab0-baseline 60
 
 >./mvnw clean test
 архитектурные тесты
 
 docker compose down -v
 docker compose up -d
+
+## ЛР2: REST-декомпозиция
+
+В `docker-compose.yml` компонент `tagscan` запускается отдельным контейнером
+(`tagscan-service`, порт `8081`). Внешний маршрут `/api/scans` на основном
+приложении (`8080`) сохранён как REST-шлюз; остальные сценарии приложения не
+зависят от доступности этого сервиса. Контракт: [docs/openapi/tagscan-v1.yaml](docs/openapi/tagscan-v1.yaml).
+
+Для создания скана используйте стабильный ключ при повторах:
+
+```bash
+curl -i -X POST http://localhost:8080/api/scans \
+  -H 'Content-Type: application/json' \
+  -H 'Idempotency-Key: scan-event-001' \
+  -H 'X-Request-ID: scan-event-001' \
+  -d '{"tag_uid":"T00000001","device_id":"reader-1"}'
+```
+
+Повтор с теми же заголовками и телом возвращает `201`, не создавая вторую запись;
+тот же ключ с другим телом возвращает `409`. Прямой вызов сервиса доступен на
+`http://localhost:8081/api/scans`. Таймауты шлюза настраиваются переменными
+`TAGSCAN_CONNECT_TIMEOUT` (по умолчанию 250 мс) и `TAGSCAN_READ_TIMEOUT`
+(по умолчанию 1000 мс).
+
+Сравнить прямой REST-вызов и вызов через шлюз для нескольких запросов на одну
+итерацию можно так:
+
+```bash
+mkdir -p results/lab2-rest
+k6 run -e CALLS=1 --summary-export results/lab2-rest/network_calls_1.json \
+  loadtest/measure_tagscan_hops.js
+k6 run -e CALLS=5 --summary-export results/lab2-rest/network_calls_5.json \
+  loadtest/measure_tagscan_hops.js
+```
+
+Для проверки отказоустойчивости остановите `tagscan-service`: `GET /api/balances`
+должен продолжить работать, а `/api/scans` через шлюз должен быстро вернуть
+`503`/`504`. Запустите сервис обратно командой
+`docker compose up -d tagscan-service`. Не запускайте Grafana во время замеров.
+
+## Сравнение результатов в Grafana
+
+После теста запустите Grafana командой
+`docker compose --profile monitoring up -d grafana`.
+Откройте [http://localhost:3000](http://localhost:3000) и войдите как `admin` /
+`admin` (смените пароль при первом входе). Дашборд **NFClick benchmark comparison**
+показывает результаты по тегам экспериментов: сценарий, целевой RPS, throughput,
+перцентили задержки и долю ошибок. На нём также есть столбчатые графики сравнения
+throughput и p50 между ЛР1 и последним доступным прогоном ЛР2.
+
+Оба скрипта бенчмарка автоматически обновляют сводные CSV и `results/comparison.csv`
+после теста, а также CSV-источники для графиков `results/comparison-throughput.csv`
+и `results/comparison-p50.csv`. Результаты всех директорий `results/<tag>` сравниваются
+в одной таблице; графики показывают ЛР1 и последний тег `lab2-rest-rerunN`
+(либо `lab2-rest`, если повторных прогонов нет). Grafana перечитывает данные каждые
+30 секунд. Обычный
+`docker compose up -d --build` не запускает Grafana, чтобы не добавлять мониторинговую
+нагрузку во время замеров. Для существующих результатов CSV уже подготовлен.

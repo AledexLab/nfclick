@@ -112,8 +112,11 @@ void sendScan(String tag_uid, String device_id = DEVICE_ID)
 
   http.setTimeout(5000);
   http.addHeader("Content-Type", "application/json");
+  String idempotencyKey = String(ESP.getEfuseMac(), HEX) + "-" + String(micros());
+  http.addHeader("Idempotency-Key", idempotencyKey);
+  http.addHeader("X-Request-ID", idempotencyKey);
 
-  String json = "{\"tag_uid\":" + tag_uid + ", \"device_id\":" + DEVICE_ID "}";
+  String json = "{\"tag_uid\":\"" + tag_uid + "\", \"device_id\":\"" + device_id + "\"}";
 
   int status_code = http.POST(json);
 

@@ -3,36 +3,32 @@ package com.nfclick.tagscan.application.service;
 import com.nfclick.tagscan.domain.model.TagScan;
 import com.nfclick.tagscan.domain.repository.TagScanRepository;
 import com.nfclick.tagscan.application.dto.TagScanRequest;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-///короче тут мы получаем данные о считывании методом registerScan
-/// потом объект tagScan обрабатывает полученные данные
-/// метод класса с интерфейсом repository выполняет save()
-///
-/// Это бизнес-логика сканирований
-
 @Service
+@Profile("tagscan-service")
 public class TagScanService {
 
-    private final TagScanRepository tagScanrepository;
+    private final TagScanRepository tagScanRepository;
 
     public TagScanService(TagScanRepository repository) {
-        this.tagScanrepository = repository;
+        this.tagScanRepository = repository;
     }
 
-    public void registerScan(TagScanRequest request) {
-
+    @Transactional
+    public TagScan registerScan(TagScanRequest request, String idempotencyKey) {
         TagScan tagScan = new TagScan(
                 request.tag_uid(),
                 request.device_id()
         );
-
-        tagScanrepository.saveScan(tagScan);
+        return tagScanRepository.saveScan(tagScan, idempotencyKey);
     }
 
     public List<TagScan> getScansList() {
-        return tagScanrepository.getAllScans();
+        return tagScanRepository.getAllScans();
     }
 }

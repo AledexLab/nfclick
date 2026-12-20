@@ -1,0 +1,11 @@
+apiVersion: 1
+
+datasources:
+  - name: NFClick results
+    uid: nfclick-results
+    type: yesoreyeram-infinity-datasource
+    access: proxy
+    isDefault: true
+    jsonData:
+      allowedHosts:
+        - http://benchmark-results

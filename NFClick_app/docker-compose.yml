@@ -32,6 +32,9 @@ services:
       SPRING_DATASOURCE_PASSWORD: nfclick
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
       SPRING_JPA_OPEN_IN_VIEW: "false"
+      TAGSCAN_BASE_URL: http://tagscan-service:8081
+      TAGSCAN_CONNECT_TIMEOUT: 250ms
+      TAGSCAN_READ_TIMEOUT: 1000ms
     ports:
       - "8080:8080"
     deploy:
@@ -40,5 +43,54 @@ services:
           cpus: "2.0"
           memory: 1g
 
+  tagscan-service:
+    build:
+      context: .
+      args:
+        MAVEN_PROFILE: tagscan-service
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: tagscan-service
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/nfclick
+      SPRING_DATASOURCE_USERNAME: nfclick
+      SPRING_DATASOURCE_PASSWORD: nfclick
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_OPEN_IN_VIEW: "false"
+      SERVER_PORT: 8081
+    ports:
+      - "8081:8081"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512m
+
+  benchmark-results:
+    image: nginx:1.27-alpine
+    profiles: ["monitoring"]
+    volumes:
+      - ./results/comparison.csv:/usr/share/nginx/html/comparison.csv:ro
+      - ./results/comparison-throughput.csv:/usr/share/nginx/html/comparison-throughput.csv:ro
+      - ./results/comparison-p50.csv:/usr/share/nginx/html/comparison-p50.csv:ro
+
+  grafana:
+    image: grafana/grafana:12.2.1
+    profiles: ["monitoring"]
+    depends_on:
+      - benchmark-results
+    environment:
+      GF_INSTALL_PLUGINS: yesoreyeram-infinity-datasource
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+
 volumes:
   pgdata:
+  grafana_data:
