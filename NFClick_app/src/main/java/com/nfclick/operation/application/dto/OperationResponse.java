@@ -1,6 +1,6 @@
 package com.nfclick.operation.application.dto;
 
-import com.nfclick.regtag.domain.model.Operation;
+import com.nfclick.operation.domain.model.Operation;
 
 import java.time.LocalDateTime;
 

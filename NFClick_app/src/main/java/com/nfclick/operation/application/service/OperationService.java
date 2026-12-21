@@ -1,14 +1,13 @@
 package com.nfclick.operation.application.service;
 
 import com.nfclick.operation.application.dto.OperationRequest;
-import com.nfclick.regtag.domain.exception.InvalidOperationException;
-import com.nfclick.regtag.domain.exception.RegTagNotFoundException;
-import com.nfclick.regtag.domain.model.Operation;
-import com.nfclick.regtag.domain.model.OperationType;
-import com.nfclick.regtag.domain.model.TagBalance;
+import com.nfclick.operation.application.port.RegisteredTagLookup;
+import com.nfclick.operation.domain.exception.InvalidOperationException;
+import com.nfclick.operation.domain.model.Operation;
+import com.nfclick.operation.domain.model.OperationType;
+import com.nfclick.operation.domain.model.TagBalance;
 import com.nfclick.operation.domain.repository.OperationRepository;
-import com.nfclick.regtag.domain.repository.RegTagRepository;
-import com.nfclick.regtag.domain.repository.TagBalanceRepository;
+import com.nfclick.operation.domain.repository.TagBalanceRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,14 +16,14 @@ import java.util.List;
 @Service
 public class OperationService {
 
-    private final RegTagRepository regTagRepository;
+    private final RegisteredTagLookup registeredTagLookup;
     private final TagBalanceRepository tagBalanceRepository;
     private final OperationRepository operationRepository;
 
-    public OperationService(RegTagRepository regTagRepository,
+    public OperationService(RegisteredTagLookup registeredTagLookup,
                             TagBalanceRepository tagBalanceRepository,
                             OperationRepository operationRepository) {
-        this.regTagRepository = regTagRepository;
+        this.registeredTagLookup = registeredTagLookup;
         this.tagBalanceRepository = tagBalanceRepository;
         this.operationRepository = operationRepository;
     }
@@ -41,9 +40,7 @@ public class OperationService {
         }
         OperationType type = OperationType.parse(request.operation_type());
 
-        if (!regTagRepository.existsByTagUid(tagUid)) {
-            throw new RegTagNotFoundException("tag_uid", "Tag didn't found!", tagUid);
-        }
+        registeredTagLookup.requireRegistered(tagUid);
 
         TagBalance balance = tagBalanceRepository.findByTagUidForUpdate(tagUid)
                 .orElseGet(() -> tagBalanceRepository.save(TagBalance.createNew(tagUid)));

@@ -1,7 +1,7 @@
 package com.nfclick.operation.infrastructure.persistence.adapter;
 
-import com.nfclick.regtag.domain.model.Operation;
-import com.nfclick.regtag.domain.model.OperationType;
+import com.nfclick.operation.domain.model.Operation;
+import com.nfclick.operation.domain.model.OperationType;
 import com.nfclick.operation.domain.repository.OperationRepository;
 import com.nfclick.operation.infrastructure.persistence.entity.OperationEntity;
 import com.nfclick.operation.infrastructure.persistence.springdata.OperationJPARepository;

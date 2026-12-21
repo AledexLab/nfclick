@@ -11,7 +11,7 @@ public class RegTag {
 
     private final Long reg_tag_id;
     private final String tag_uid;
-    private final String user_email;
+    private final String ownerEmail;
     private final String user_phone;
     private final LocalDateTime registration_date;
 
@@ -32,7 +32,7 @@ public class RegTag {
 
         this.reg_tag_id = null;
         this.tag_uid = tag_uid.trim();
-        this.user_email = user_email.trim();
+        this.ownerEmail = user_email.trim();
         this.user_phone = phone;
         this.registration_date = LocalDateTime.now();
     }
@@ -41,14 +41,14 @@ public class RegTag {
     public RegTag(Long reg_tag_id, String tag_uid, String user_email, String user_phone, LocalDateTime registration_date) {
         this.reg_tag_id = reg_tag_id;
         this.tag_uid = tag_uid;
-        this.user_email = user_email;
+        this.ownerEmail = user_email;
         this.user_phone = user_phone;
         this.registration_date = registration_date;
     }
 
     public Long getRegTagId() { return reg_tag_id; }
     public String getTagUid() { return tag_uid; }
-    public String getUserEmail() { return user_email; }
+    public String getUserEmail() { return ownerEmail; }
     public String getUserPhone() { return user_phone; }
     public LocalDateTime getRegistrationDate() { return registration_date; }
 }

@@ -1,9 +1,9 @@
-package com.nfclick.regtag.infrastructure.persistence.adapter;
+package com.nfclick.operation.infrastructure.persistence.adapter;
 
-import com.nfclick.regtag.domain.model.TagBalance;
-import com.nfclick.regtag.domain.repository.TagBalanceRepository;
-import com.nfclick.regtag.infrastructure.persistence.entity.TagBalanceEntity;
-import com.nfclick.regtag.infrastructure.persistence.springdata.TagBalanceJPARepository;
+import com.nfclick.operation.domain.model.TagBalance;
+import com.nfclick.operation.domain.repository.TagBalanceRepository;
+import com.nfclick.operation.infrastructure.persistence.entity.TagBalanceEntity;
+import com.nfclick.operation.infrastructure.persistence.springdata.TagBalanceJPARepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -18,18 +18,20 @@ public class TagBalanceRepositoryAdapter implements TagBalanceRepository {
         this.repository = repository;
     }
 
-    private TagBalance toDomain(TagBalanceEntity e) {
-        return TagBalance.restore(e.getTagBalanceId(), e.getTagUid(), e.getTagBalance(), e.getLastChangeDate());
+    private TagBalance toDomain(TagBalanceEntity entity) {
+        return TagBalance.restore(entity.getTagBalanceId(), entity.getTagUid(),
+                entity.getTagBalance(), entity.getLastChangeDate());
     }
 
     @Override
-    public TagBalance save(TagBalance b) {
+    public TagBalance save(TagBalance balance) {
         TagBalanceEntity entity;
-        if (b.getTagBalanceId() == null) {
-            entity = new TagBalanceEntity(b.getTagUid(), b.getTagBalance(), b.getLastChangeDate());
+        if (balance.getTagBalanceId() == null) {
+            entity = new TagBalanceEntity(balance.getTagUid(), balance.getTagBalance(),
+                    balance.getLastChangeDate());
         } else {
-            entity = repository.findById(b.getTagBalanceId()).orElseThrow();
-            entity.update(b.getTagBalance(), b.getLastChangeDate());
+            entity = repository.findById(balance.getTagBalanceId()).orElseThrow();
+            entity.update(balance.getTagBalance(), balance.getLastChangeDate());
         }
         return toDomain(repository.save(entity));
     }

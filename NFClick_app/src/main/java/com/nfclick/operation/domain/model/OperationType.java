@@ -1,6 +1,6 @@
-package com.nfclick.regtag.domain.model;
+package com.nfclick.operation.domain.model;
 
-import com.nfclick.regtag.domain.exception.InvalidOperationException;
+import com.nfclick.operation.domain.exception.InvalidOperationException;
 
 public enum OperationType {
     ADD,

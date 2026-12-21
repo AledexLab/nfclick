@@ -1,4 +1,4 @@
-package com.nfclick.regtag.domain.model;
+package com.nfclick.operation.domain.model;
 
 import java.time.LocalDateTime;
 
@@ -21,7 +21,7 @@ public class Operation {
         this.operation_date = operation_date;
     }
 
-    public static Operation create(String tag_uid, OperationType type, int count, int balanceAfter) {
+    static Operation create(String tag_uid, OperationType type, int count, int balanceAfter) {
         return new Operation(null, tag_uid, count, type, balanceAfter, LocalDateTime.now());
     }
 

@@ -50,4 +50,14 @@ class ModuleBoundariesTest {
                 .resideInAPackage("com.nfclick.tagscan..")
                 .check(classes);
     }
+
+    @Test
+    void operationDoesNotDependOnRegistryDomainOrPersistence() {
+        noClasses().that().resideInAPackage("com.nfclick.operation..")
+                .should().dependOnClassesThat()
+                .resideInAnyPackage(
+                        "com.nfclick.regtag.domain..",
+                        "com.nfclick.regtag.infrastructure..")
+                .check(classes);
+    }
 }

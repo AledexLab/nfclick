@@ -1,7 +1,7 @@
-package com.nfclick.regtag.domain.model;
+package com.nfclick.operation.domain.model;
 
-import com.nfclick.regtag.domain.exception.InsufficientBalanceException;
-import com.nfclick.regtag.domain.exception.InvalidOperationException;
+import com.nfclick.operation.domain.exception.InsufficientBalanceException;
+import com.nfclick.operation.domain.exception.InvalidOperationException;
 
 import java.time.LocalDateTime;
 
@@ -13,6 +13,9 @@ public class TagBalance {
     private LocalDateTime last_change_date;
 
     private TagBalance(Long id, String tag_uid, int balance, LocalDateTime last_change_date) {
+        if (tag_uid == null || tag_uid.isBlank()) {
+            throw new InvalidOperationException("tag_uid", "Tag UID is empty!");
+        }
         this.tag_balance_id = id;
         this.tag_uid = tag_uid;
         this.tag_balance = balance;
@@ -24,11 +27,16 @@ public class TagBalance {
     }
 
     public static TagBalance restore(Long id, String tag_uid, int balance, LocalDateTime date) {
+        if (balance < 0) {
+            throw new InvalidOperationException("tag_balance", "Balance cannot be negative!");
+        }
         return new TagBalance(id, tag_uid, balance, date);
     }
 
-    /** Меняет баланс и возвращает запись операции для истории. */
     public Operation apply(OperationType type, int count) {
+        if (type == null) {
+            throw new InvalidOperationException("operation_type", "Operation type is empty!");
+        }
         if (count <= 0) {
             throw new InvalidOperationException("operation_count", "Count must be greater than zero!");
         }

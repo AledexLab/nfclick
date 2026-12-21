@@ -1,6 +1,6 @@
 package com.nfclick.operation.domain.repository;
 
-import com.nfclick.regtag.domain.model.Operation;
+import com.nfclick.operation.domain.model.Operation;
 
 import java.util.List;
 

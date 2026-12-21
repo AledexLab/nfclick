@@ -1,7 +1,7 @@
-package com.nfclick.regtag.presentation;
+package com.nfclick.operation.presentation;
 
-import com.nfclick.regtag.application.dto.TagBalanceResponse;
-import com.nfclick.regtag.application.service.TagBalanceService;
+import com.nfclick.operation.application.dto.TagBalanceResponse;
+import com.nfclick.operation.application.service.TagBalanceService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;

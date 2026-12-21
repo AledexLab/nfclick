@@ -1,4 +1,4 @@
-package com.nfclick.regtag.domain.exception;
+package com.nfclick.operation.domain.exception;
 
 public class InvalidOperationException extends RuntimeException {
     private final String field;

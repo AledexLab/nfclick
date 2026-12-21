@@ -1,12 +1,11 @@
 package com.nfclick.regtag.application.service;
 
 import com.nfclick.regtag.application.dto.RegTagRequest;
+import com.nfclick.regtag.application.port.WalletLifecycle;
 import com.nfclick.regtag.domain.exception.InvalidRegTagException;
 import com.nfclick.regtag.domain.exception.RegTagNotFoundException;
 import com.nfclick.regtag.domain.model.RegTag;
-import com.nfclick.regtag.domain.model.TagBalance;
 import com.nfclick.regtag.domain.repository.RegTagRepository;
-import com.nfclick.regtag.domain.repository.TagBalanceRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,12 +15,11 @@ import java.util.List;
 public class RegTagService {
 
     private final RegTagRepository regTagRepository;
-    private final TagBalanceRepository tagBalanceRepository;
+    private final WalletLifecycle walletLifecycle;
 
-    public RegTagService(RegTagRepository regTagRepository,
-                         TagBalanceRepository tagBalanceRepository) {
+    public RegTagService(RegTagRepository regTagRepository, WalletLifecycle walletLifecycle) {
         this.regTagRepository = regTagRepository;
-        this.tagBalanceRepository = tagBalanceRepository;
+        this.walletLifecycle = walletLifecycle;
     }
 
     /** Регистрирует метку и сразу создаёт ей строку баланса (0 коинов). */
@@ -34,7 +32,7 @@ public class RegTagService {
         );
 
         RegTag saved = regTagRepository.registerTag(regTag);
-        tagBalanceRepository.save(TagBalance.createNew(saved.getTagUid()));
+        walletLifecycle.registerTag(saved.getTagUid());
         return saved;
     }
 
@@ -51,7 +49,7 @@ public class RegTagService {
             throw new RegTagNotFoundException("tag_uid", "Tag didn't found!", tag_uid);
         }
 
-        tagBalanceRepository.deleteByTagUid(tag_uid);
+        walletLifecycle.deleteTag(tag_uid);
     }
 
     @Transactional(readOnly = true)

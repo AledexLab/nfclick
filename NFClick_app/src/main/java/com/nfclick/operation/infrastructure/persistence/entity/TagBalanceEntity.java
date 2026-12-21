@@ -1,4 +1,4 @@
-package com.nfclick.regtag.infrastructure.persistence.entity;
+package com.nfclick.operation.infrastructure.persistence.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;

@@ -793,6 +793,116 @@
       ],
       "title": "ЛР4: latency p50 при добавлении реплик",
       "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "nfclick-results"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 62
+      },
+      "id": 11,
+      "options": {
+        "orientation": "vertical",
+        "showValue": "auto",
+        "xField": "lab"
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "lab",
+              "text": "Лабораторная",
+              "type": "string"
+            },
+            {
+              "selector": "throughput_rps",
+              "text": "Throughput (req/s)",
+              "type": "number"
+            }
+          ],
+          "csv_options": {
+            "delimiter": ",",
+            "skip_empty_lines": true
+          },
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "source": "url",
+          "type": "csv",
+          "url": "http://benchmark-results/lab5-cross-lab.csv",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "ЛР0–ЛР5: throughput (репрезентативные, несопоставимые сценарии)",
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "nfclick-results"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 62
+      },
+      "id": 12,
+      "options": {
+        "orientation": "vertical",
+        "showValue": "auto",
+        "xField": "lab"
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "lab",
+              "text": "Лабораторная",
+              "type": "string"
+            },
+            {
+              "selector": "p50_ms",
+              "text": "Latency p50 (ms)",
+              "type": "number"
+            }
+          ],
+          "csv_options": {
+            "delimiter": ",",
+            "skip_empty_lines": true
+          },
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "source": "url",
+          "type": "csv",
+          "url": "http://benchmark-results/lab5-cross-lab.csv",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "ЛР0–ЛР5: latency p50 (репрезентативные, несопоставимые сценарии)",
+      "type": "barchart"
     }
   ],
   "refresh": "30s",

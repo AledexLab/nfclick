@@ -1,6 +1,6 @@
-package com.nfclick.regtag.infrastructure.persistence.springdata;
+package com.nfclick.operation.infrastructure.persistence.springdata;
 
-import com.nfclick.regtag.infrastructure.persistence.entity.TagBalanceEntity;
+import com.nfclick.operation.infrastructure.persistence.entity.TagBalanceEntity;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
@@ -11,8 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
-public interface TagBalanceJPARepository
-        extends JpaRepository<TagBalanceEntity, Long> {
+public interface TagBalanceJPARepository extends JpaRepository<TagBalanceEntity, Long> {
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT b FROM TagBalanceEntity b WHERE b.tag_uid = :tag_uid")

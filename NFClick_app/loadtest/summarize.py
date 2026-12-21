@@ -66,6 +66,8 @@ def lab2_priority(benchmark):
     match = re.fullmatch(r"lab2-rest-rerun(\d+)", benchmark)
     if match:
         return (2, int(match.group(1)))
+    if benchmark == "lab2-rest-rerun":
+        return (2, 0)
     return (1, 0) if benchmark == "lab2-rest" else (0, 0)
 
 latest_lab2 = max(lab2_benchmarks, key=lab2_priority) if lab2_benchmarks else None
