@@ -1,0 +1,109 @@
+x-tagscan-replica: &tagscan-replica
+  image: nfclick-tagscan:lab4
+  build:
+    context: .
+    args:
+      MAVEN_PROFILE: tagscan-service
+  depends_on:
+    db:
+      condition: service_healthy
+  environment: &tagscan-environment
+    SPRING_PROFILES_ACTIVE: tagscan-service
+    SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/nfclick
+    SPRING_DATASOURCE_USERNAME: nfclick
+    SPRING_DATASOURCE_PASSWORD: nfclick
+    SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    SPRING_JPA_OPEN_IN_VIEW: "false"
+    SERVER_PORT: 8081
+  expose:
+    - "8081"
+    - "9090"
+  networks:
+    - default
+    - lab4-mesh
+  restart: unless-stopped
+  healthcheck: &tagscan-healthcheck
+    test:
+      - CMD
+      - /usr/bin/bash
+      - -c
+      - "exec 3<>/dev/tcp/127.0.0.1/8081 && printf 'GET /actuator/health HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && IFS= read -r status <&3 && [[ $$status == *200* ]]"
+    interval: 2s
+    timeout: 2s
+    retries: 60
+    start_period: 90s
+  deploy:
+    resources:
+      limits:
+        cpus: "0.5"
+        memory: 512m
+
+services:
+  app:
+    environment:
+      TAGSCAN_BASE_URL: http://tagscan-lb:8081
+      TAGSCAN_GRPC_HOST: tagscan-lb
+      TAGSCAN_GRPC_DEADLINE: ${TAGSCAN_GRPC_DEADLINE:-10000ms}
+    depends_on:
+      tagscan-lb:
+        condition: service_started
+    networks:
+      - default
+      - lab4-mesh
+
+  tagscan-service:
+    image: nfclick-tagscan:lab4
+    networks:
+      - default
+      - lab4-mesh
+    restart: unless-stopped
+    healthcheck: *tagscan-healthcheck
+
+  tagscan-2:
+    <<: *tagscan-replica
+    depends_on:
+      db:
+        condition: service_healthy
+      tagscan-service:
+        condition: service_healthy
+
+  tagscan-3:
+    <<: *tagscan-replica
+    depends_on:
+      db:
+        condition: service_healthy
+      tagscan-2:
+        condition: service_healthy
+
+  tagscan-4:
+    <<: *tagscan-replica
+    depends_on:
+      db:
+        condition: service_healthy
+      tagscan-3:
+        condition: service_healthy
+
+  tagscan-lb:
+    image: haproxy:3.2-alpine
+    depends_on:
+      tagscan-service:
+        condition: service_healthy
+      tagscan-2:
+        condition: service_healthy
+      tagscan-3:
+        condition: service_healthy
+      tagscan-4:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8082:8081"
+      - "127.0.0.1:9091:9090"
+      - "127.0.0.1:8404:8404"
+    volumes:
+      - ./loadtest/haproxy-lab4.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    networks:
+      - lab4-mesh
+
+networks:
+  lab4-mesh:
+    name: nfclick-lab4-mesh
+    driver: bridge

@@ -1,0 +1,2 @@
+requests,throughput_rps,p50_ms,p95_ms,p99_ms,error_pct,recovery_seconds
+11957,298.90002690275224,5.594,64.4002,78.28359999999999,0,0.0

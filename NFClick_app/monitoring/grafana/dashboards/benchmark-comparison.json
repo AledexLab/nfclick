@@ -423,6 +423,376 @@
       ],
       "title": "ЛР3: latency p50 — REST и gRPC",
       "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "nfclick-results"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Replicas"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 32
+      },
+      "id": 6,
+      "options": {
+        "barRadius": 0,
+        "barWidth": 0.97,
+        "groupWidth": 0.7,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "orientation": "vertical",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "xField": "replicas"
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "replicas",
+              "text": "Replicas",
+              "type": "string"
+            },
+            {
+              "selector": "throughput_rps",
+              "text": "Measured req/s",
+              "type": "number"
+            },
+            {
+              "selector": "ideal_linear_rps",
+              "text": "Linear ideal req/s",
+              "type": "number"
+            }
+          ],
+          "csv_options": {
+            "delimiter": ",",
+            "skip_empty_lines": true
+          },
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "source": "url",
+          "type": "csv",
+          "url": "http://benchmark-results/lab4-scaling.csv",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "ЛР4: throughput при добавлении реплик",
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "nfclick-results"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Replicas"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 52
+      },
+      "id": 7,
+      "options": {
+        "barRadius": 0,
+        "barWidth": 0.97,
+        "groupWidth": 0.7,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "orientation": "vertical",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "xField": "replicas"
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "replicas",
+              "text": "Replicas",
+              "type": "string"
+            },
+            {
+              "selector": "p99_ms",
+              "text": "p99 (ms)",
+              "type": "number"
+            }
+          ],
+          "csv_options": {
+            "delimiter": ",",
+            "skip_empty_lines": true
+          },
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "source": "url",
+          "type": "csv",
+          "url": "http://benchmark-results/lab4-scaling.csv",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "ЛР4: p99 при добавлении реплик",
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "nfclick-results"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 42
+      },
+      "id": 8,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "time",
+              "text": "Time",
+              "type": "timestamp"
+            },
+            {
+              "selector": "error_pct",
+              "text": "Errors (%)",
+              "type": "number"
+            }
+          ],
+          "csv_options": {
+            "delimiter": ",",
+            "skip_empty_lines": true
+          },
+          "format": "time_series",
+          "parser": "backend",
+          "refId": "A",
+          "source": "url",
+          "type": "csv",
+          "url": "http://benchmark-results/lab4-failure.csv",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "ЛР4: ошибки во время отказа реплики",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "nfclick-results"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 42
+      },
+      "id": 9,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "time",
+              "text": "Time",
+              "type": "timestamp"
+            },
+            {
+              "selector": "p99_ms",
+              "text": "p99 (ms)",
+              "type": "number"
+            }
+          ],
+          "csv_options": {
+            "delimiter": ",",
+            "skip_empty_lines": true
+          },
+          "format": "time_series",
+          "parser": "backend",
+          "refId": "A",
+          "source": "url",
+          "type": "csv",
+          "url": "http://benchmark-results/lab4-failure.csv",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "ЛР4: p99 во время отказа реплики",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "nfclick-results"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Replicas"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 32
+      },
+      "id": 10,
+      "options": {
+        "barRadius": 0,
+        "barWidth": 0.97,
+        "groupWidth": 0.7,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "orientation": "vertical",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "xField": "replicas"
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "replicas",
+              "text": "Replicas",
+              "type": "string"
+            },
+            {
+              "selector": "p50_ms",
+              "text": "p50 (ms)",
+              "type": "number"
+            }
+          ],
+          "csv_options": {
+            "delimiter": ",",
+            "skip_empty_lines": true
+          },
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "source": "url",
+          "type": "csv",
+          "url": "http://benchmark-results/lab4-scaling.csv",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "ЛР4: latency p50 при добавлении реплик",
+      "type": "barchart"
     }
   ],
   "refresh": "30s",
@@ -442,5 +812,5 @@
   "timezone": "browser",
   "title": "NFClick benchmark comparison",
   "uid": "nfclick-benchmark-comparison",
-  "version": 3
+  "version": 5
 }

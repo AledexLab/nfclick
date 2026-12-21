@@ -60,6 +60,44 @@ k6 run -e CALLS=5 --summary-export results/lab2-rest/network_calls_5.json \
 `503`/`504`. Запустите сервис обратно командой
 `docker compose up -d tagscan-service`. Не запускайте Grafana во время замеров.
 
+## ЛР4: распределённые системы
+
+Поднимите стек ЛР4 отдельным Compose-наложением. Оно запускает четыре реплики
+TagScan, HAProxy для REST/gRPC, активные readiness-проверки и ограниченные
+повторы; обычный Compose ЛР2/ЛР3 остаётся без изменений.
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.lab4.yml up -d --build
+```
+
+Внешний gateway остаётся на `http://localhost:8080`. Для диагностики доступны
+балансировщик REST `http://localhost:8082`, балансировщик gRPC
+`localhost:9091` и статистика HAProxy `http://localhost:8404/stats`.
+Проверки состояния экземпляров используют `/actuator/health`.
+
+Полный эксперимент (1/2/4 экземпляра, отказ одной реплики под нагрузкой и
+network partition с проверкой idempotency) запускается так:
+
+```bash
+bash loadtest/run_lab4_distributed.sh
+```
+
+Понадобятся запущенный Docker Engine, Docker Compose, k6 и Python 3. Скрипт
+временно останавливает Grafana,
+добавляет и затем удаляет только тестовые строки с префиксом `lab4-bench-`,
+проверяет восстановление сети и оставляет все четыре реплики запущенными.
+Чтобы защитить измерения от перезаписи, скрипт останавливается, если в каталоге
+результатов уже есть данные; перед повторным прогоном сохраните их отдельно.
+Результаты сохраняются в `results/lab4-distributed/`; отчёт — в
+`documents/lab4_report.md`. Для графиков ЛР4 используйте профиль monitoring:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.lab4.yml \
+  --profile monitoring up -d grafana benchmark-results
+```
+
+Не запускайте Grafana во время замеров.
+
 ## Сравнение результатов в Grafana
 
 После теста запустите Grafana командой

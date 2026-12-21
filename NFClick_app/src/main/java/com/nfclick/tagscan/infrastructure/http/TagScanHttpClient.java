@@ -12,6 +12,8 @@ import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.net.SocketTimeoutException;
 import java.net.http.HttpTimeoutException;
@@ -26,6 +28,9 @@ public class TagScanHttpClient implements TagScanGateway {
 
     private static final String REQUEST_ID_HEADER = RequestIdFilter.REQUEST_ID_HEADER;
     private static final String IDEMPOTENCY_KEY_HEADER = "Idempotency-Key";
+    private static final Logger LOGGER = LoggerFactory.getLogger(TagScanHttpClient.class);
+    private static final int MAX_RETRIES = 1;
+    private static final long RETRY_BACKOFF_MILLIS = 100;
     private final RestClient restClient;
 
     public TagScanHttpClient(RestClient tagScanRestClient) {
@@ -70,32 +75,63 @@ public class TagScanHttpClient implements TagScanGateway {
     }
 
     private <T> T execute(CheckedSupplier<T> request) {
-        try {
-            return request.get();
-        } catch (HttpStatusCodeException e) {
-            if (e.getStatusCode().is4xxClientError()) {
+        for (int attempt = 0; ; attempt++) {
+            try {
+                return request.get();
+            } catch (HttpStatusCodeException e) {
+                if (e.getStatusCode().is4xxClientError()) {
+                    throw new TagScanRemoteException(
+                            e.getStatusCode().value(),
+                            "Tag-scan service rejected the request.",
+                            e.getResponseBodyAsString()
+                    );
+                }
+                int status = e.getStatusCode().value();
+                if (status != HttpStatus.SERVICE_UNAVAILABLE.value()
+                        && status != HttpStatus.GATEWAY_TIMEOUT.value()) {
+                    status = HttpStatus.BAD_GATEWAY.value();
+                }
                 throw new TagScanRemoteException(
-                        e.getStatusCode().value(),
-                        "Tag-scan service rejected the request.",
-                        e.getResponseBodyAsString()
+                        status,
+                        status == HttpStatus.SERVICE_UNAVAILABLE.value()
+                                ? "Tag-scan service is unavailable."
+                                : status == HttpStatus.GATEWAY_TIMEOUT.value()
+                                ? "Tag-scan service timed out."
+                                : "Tag-scan service returned an error.",
+                        null
+                );
+            } catch (ResourceAccessException e) {
+                boolean timeout = isTimeout(e);
+                if (!timeout && attempt < MAX_RETRIES) {
+                    LOGGER.warn("TagScan connection failed; retrying once after {} ms", RETRY_BACKOFF_MILLIS);
+                    waitBeforeRetry(e);
+                    continue;
+                }
+                int status = timeout ? HttpStatus.GATEWAY_TIMEOUT.value() : HttpStatus.SERVICE_UNAVAILABLE.value();
+                String message = timeout
+                        ? "Tag-scan service timed out."
+                        : "Tag-scan service is unavailable.";
+                throw new TagScanRemoteException(status, message, null, e);
+            } catch (RestClientException e) {
+                throw new TagScanRemoteException(
+                        HttpStatus.BAD_GATEWAY.value(),
+                        "Tag-scan service returned an invalid response.",
+                        null
                 );
             }
+        }
+    }
+
+    private void waitBeforeRetry(ResourceAccessException cause) {
+        try {
+            Thread.sleep(RETRY_BACKOFF_MILLIS);
+        } catch (InterruptedException exception) {
+            Thread.currentThread().interrupt();
             throw new TagScanRemoteException(
-                    HttpStatus.BAD_GATEWAY.value(),
-                    "Tag-scan service returned an error.",
-                    null
-            );
-        } catch (ResourceAccessException e) {
-            int status = isTimeout(e) ? HttpStatus.GATEWAY_TIMEOUT.value() : HttpStatus.SERVICE_UNAVAILABLE.value();
-            String message = status == HttpStatus.GATEWAY_TIMEOUT.value()
-                    ? "Tag-scan service timed out."
-                    : "Tag-scan service is unavailable.";
-            throw new TagScanRemoteException(status, message, null);
-        } catch (RestClientException e) {
-            throw new TagScanRemoteException(
-                    HttpStatus.BAD_GATEWAY.value(),
-                    "Tag-scan service returned an invalid response.",
-                    null
+                    HttpStatus.SERVICE_UNAVAILABLE.value(),
+                    "Tag-scan retry was interrupted.",
+                    null,
+                    cause
             );
         }
     }

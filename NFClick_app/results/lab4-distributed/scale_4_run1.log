@@ -1,0 +1,106 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: loadtest/lab4_distributed.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 4 max VUs, 50s max duration (incl. graceful stop):
+              * distributed_read: 4 looping VUs for 20s (gracefulStop: 30s)
+
+
+running (01.0s), 4/4 VUs, 68 complete and 0 interrupted iterations
+distributed_read   [   5% ] 4 VUs  01.0s/20s
+
+running (02.0s), 4/4 VUs, 155 complete and 0 interrupted iterations
+distributed_read   [  10% ] 4 VUs  02.0s/20s
+
+running (03.0s), 4/4 VUs, 256 complete and 0 interrupted iterations
+distributed_read   [  15% ] 4 VUs  03.0s/20s
+
+running (04.0s), 4/4 VUs, 360 complete and 0 interrupted iterations
+distributed_read   [  20% ] 4 VUs  04.0s/20s
+
+running (05.0s), 4/4 VUs, 555 complete and 0 interrupted iterations
+distributed_read   [  25% ] 4 VUs  05.0s/20s
+
+running (06.0s), 4/4 VUs, 696 complete and 0 interrupted iterations
+distributed_read   [  30% ] 4 VUs  06.0s/20s
+
+running (07.0s), 4/4 VUs, 852 complete and 0 interrupted iterations
+distributed_read   [  35% ] 4 VUs  07.0s/20s
+
+running (08.0s), 4/4 VUs, 1031 complete and 0 interrupted iterations
+distributed_read   [  40% ] 4 VUs  08.0s/20s
+
+running (09.0s), 4/4 VUs, 1272 complete and 0 interrupted iterations
+distributed_read   [  45% ] 4 VUs  09.0s/20s
+
+running (10.0s), 4/4 VUs, 1536 complete and 0 interrupted iterations
+distributed_read   [  50% ] 4 VUs  10.0s/20s
+
+running (11.0s), 4/4 VUs, 1796 complete and 0 interrupted iterations
+distributed_read   [  55% ] 4 VUs  11.0s/20s
+
+running (12.0s), 4/4 VUs, 2076 complete and 0 interrupted iterations
+distributed_read   [  60% ] 4 VUs  12.0s/20s
+
+running (13.0s), 4/4 VUs, 2363 complete and 0 interrupted iterations
+distributed_read   [  65% ] 4 VUs  13.0s/20s
+
+running (14.0s), 4/4 VUs, 2625 complete and 0 interrupted iterations
+distributed_read   [  70% ] 4 VUs  14.0s/20s
+
+running (15.0s), 4/4 VUs, 2899 complete and 0 interrupted iterations
+distributed_read   [  75% ] 4 VUs  15.0s/20s
+
+running (16.0s), 4/4 VUs, 3180 complete and 0 interrupted iterations
+distributed_read   [  80% ] 4 VUs  16.0s/20s
+
+running (17.0s), 4/4 VUs, 3528 complete and 0 interrupted iterations
+distributed_read   [  85% ] 4 VUs  17.0s/20s
+
+running (18.0s), 4/4 VUs, 3849 complete and 0 interrupted iterations
+distributed_read   [  90% ] 4 VUs  18.0s/20s
+
+running (19.0s), 4/4 VUs, 4119 complete and 0 interrupted iterations
+distributed_read   [  95% ] 4 VUs  19.0s/20s
+
+running (20.0s), 4/4 VUs, 4483 complete and 0 interrupted iterations
+distributed_read   [ 100% ] 4 VUs  20.0s/20s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4487    224.129681/s
+    checks_succeeded...: 100.00% 4487 out of 4487
+    checks_failed......: 0.00%   0 out of 4487
+
+    ✓ gateway returns scan list
+
+    HTTP
+    http_req_duration..............: avg=17.69ms med=6.67ms p(95)=80.46ms p(99)=98.2ms max=275.9ms 
+      { expected_response:true }...: avg=17.69ms med=6.67ms p(95)=80.46ms p(99)=98.2ms max=275.9ms 
+    http_req_failed................: 0.00%  0 out of 4487
+    http_reqs......................: 4487   224.129681/s
+
+    EXECUTION
+    iteration_duration.............: avg=17.83ms med=6.8ms  p(95)=80.59ms p(99)=98.4ms max=276.02ms
+    iterations.....................: 4487   224.129681/s
+    vus............................: 4      min=4         max=4
+    vus_max........................: 4      min=4         max=4
+
+    NETWORK
+    data_received..................: 255 MB 13 MB/s
+    data_sent......................: 530 kB 26 kB/s
+
+
+
+
+running (20.0s), 0/4 VUs, 4487 complete and 0 interrupted iterations
+distributed_read ✓ [ 100% ] 4 VUs  20s

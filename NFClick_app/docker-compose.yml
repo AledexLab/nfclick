@@ -81,6 +81,8 @@ services:
       - ./results/comparison-p50.csv:/usr/share/nginx/html/comparison-p50.csv:ro
       - ./results/lab3-grpc/grafana-throughput.csv:/usr/share/nginx/html/lab3-throughput.csv:ro
       - ./results/lab3-grpc/grafana-p50.csv:/usr/share/nginx/html/lab3-p50.csv:ro
+      - ./results/lab4-distributed/scaling.csv:/usr/share/nginx/html/lab4-scaling.csv:ro
+      - ./results/lab4-distributed/failure_timeline.csv:/usr/share/nginx/html/lab4-failure.csv:ro
 
   grafana:
     image: grafana/grafana:12.2.1
