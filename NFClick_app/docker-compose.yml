@@ -108,6 +108,8 @@ services:
       - ./results/lab6-cross-lab.csv:/usr/share/nginx/html/lab6-cross-lab.csv:ro
       - ./results/lab7-cqrs-scenarios.csv:/usr/share/nginx/html/lab7-cqrs-scenarios.csv:ro
       - ./results/lab7-cross-lab.csv:/usr/share/nginx/html/lab7-cross-lab.csv:ro
+      - ./results/lab8-in-memory-scenarios.csv:/usr/share/nginx/html/lab8-in-memory-scenarios.csv:ro
+      - ./results/lab8-cross-lab.csv:/usr/share/nginx/html/lab8-cross-lab.csv:ro
 
   grafana:
     image: grafana/grafana:12.2.1
