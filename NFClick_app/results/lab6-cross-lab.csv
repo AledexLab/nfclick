@@ -1,0 +1,8 @@
+lab,throughput_rps,p50_ms,representative_scenario
+ЛР0,790.0,0.60,"S1 790 req/s"
+ЛР1,790.0,0.64,"S1 790 req/s"
+ЛР2,503.1,5824.02,"S1 790 req/s"
+ЛР3,4.99,187.50,"REST 10000 rows 1 VU"
+ЛР4,65.2,54.0,"1 replica 500 scans"
+ЛР5,790.0,1.27,"S1 790 req/s"
+ЛР6,782.5,0.79,"S1 790 req/s"

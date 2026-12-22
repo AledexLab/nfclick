@@ -4,6 +4,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication(scanBasePackages = {
         "com.nfclick.operation",
@@ -23,6 +24,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
         "com.nfclick.regtag.infrastructure.persistence.springdata",
         "com.nfclick.operation.infrastructure.persistence.springdata"
 })
+@EnableScheduling
 public class AppApplication {
 
     public static void main(String[] args) {

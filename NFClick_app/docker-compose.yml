@@ -21,10 +21,26 @@ services:
           cpus: "1.0"
           memory: 1g
 
+  rabbitmq:
+    image: rabbitmq:4-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: nfclick
+      RABBITMQ_DEFAULT_PASS: nfclick
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
   app:
     build: .
     depends_on:
       db:
+        condition: service_healthy
+      rabbitmq:
         condition: service_healthy
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/nfclick
@@ -32,6 +48,10 @@ services:
       SPRING_DATASOURCE_PASSWORD: nfclick
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
       SPRING_JPA_OPEN_IN_VIEW: "false"
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      SPRING_RABBITMQ_USERNAME: nfclick
+      SPRING_RABBITMQ_PASSWORD: nfclick
       TAGSCAN_BASE_URL: http://tagscan-service:8081
       TAGSCAN_CONNECT_TIMEOUT: 250ms
       TAGSCAN_READ_TIMEOUT: ${TAGSCAN_READ_TIMEOUT:-3000ms}
@@ -84,6 +104,8 @@ services:
       - ./results/lab4-distributed/scaling.csv:/usr/share/nginx/html/lab4-scaling.csv:ro
       - ./results/lab4-distributed/failure_timeline.csv:/usr/share/nginx/html/lab4-failure.csv:ro
       - ./results/lab5-cross-lab.csv:/usr/share/nginx/html/lab5-cross-lab.csv:ro
+      - ./results/lab6-event-driven-scenarios.csv:/usr/share/nginx/html/lab6-event-driven-scenarios.csv:ro
+      - ./results/lab6-cross-lab.csv:/usr/share/nginx/html/lab6-cross-lab.csv:ro
 
   grafana:
     image: grafana/grafana:12.2.1

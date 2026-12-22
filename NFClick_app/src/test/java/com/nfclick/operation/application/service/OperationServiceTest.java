@@ -1,6 +1,7 @@
 package com.nfclick.operation.application.service;
 
 import com.nfclick.operation.application.dto.OperationRequest;
+import com.nfclick.operation.application.port.OperationOutbox;
 import com.nfclick.operation.application.port.RegisteredTagLookup;
 import com.nfclick.operation.domain.exception.RegisteredTagNotFoundException;
 import com.nfclick.operation.domain.model.Operation;
@@ -28,6 +29,8 @@ class OperationServiceTest {
     private TagBalanceRepository tagBalanceRepository;
     @Mock
     private OperationRepository operationRepository;
+    @Mock
+    private OperationOutbox operationOutbox;
     @InjectMocks
     private OperationService operationService;
 
@@ -42,6 +45,7 @@ class OperationServiceTest {
         verify(registeredTagLookup).requireRegistered("tag-1");
         verify(tagBalanceRepository).save(balance);
         verify(operationRepository).save(operation);
+        verify(operationOutbox).save(anyString(), eq("OperationExecuted"), anyString(), any());
         assertEquals(20, balance.getTagBalance());
         assertEquals(20, operation.getOpTimeBalance());
     }
