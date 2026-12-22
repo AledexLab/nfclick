@@ -1123,6 +1123,226 @@
       ],
       "title": "ЛР0–ЛР6: latency p50",
       "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "nfclick-results"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 92
+      },
+      "id": 17,
+      "options": {
+        "orientation": "vertical",
+        "showValue": "auto",
+        "xField": "scenario"
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "scenario",
+              "text": "Сценарий",
+              "type": "string"
+            },
+            {
+              "selector": "throughput",
+              "text": "Throughput (req/s)",
+              "type": "number"
+            }
+          ],
+          "csv_options": {
+            "delimiter": ",",
+            "skip_empty_lines": true
+          },
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "source": "url",
+          "type": "csv",
+          "url": "http://benchmark-results/lab7-cqrs-scenarios.csv",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "ЛР7: throughput S1–S3",
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "nfclick-results"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 92
+      },
+      "id": 18,
+      "options": {
+        "orientation": "vertical",
+        "showValue": "auto",
+        "xField": "scenario"
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "scenario",
+              "text": "Сценарий",
+              "type": "string"
+            },
+            {
+              "selector": "p50_ms",
+              "text": "p50 (ms)",
+              "type": "number"
+            }
+          ],
+          "csv_options": {
+            "delimiter": ",",
+            "skip_empty_lines": true
+          },
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "source": "url",
+          "type": "csv",
+          "url": "http://benchmark-results/lab7-cqrs-scenarios.csv",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "ЛР7: latency p50 S1–S3",
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "nfclick-results"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 102
+      },
+      "id": 19,
+      "options": {
+        "orientation": "vertical",
+        "showValue": "auto",
+        "xField": "lab"
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "lab",
+              "text": "Лабораторная",
+              "type": "string"
+            },
+            {
+              "selector": "throughput_rps",
+              "text": "Throughput (req/s)",
+              "type": "number"
+            }
+          ],
+          "csv_options": {
+            "delimiter": ",",
+            "skip_empty_lines": true
+          },
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "source": "url",
+          "type": "csv",
+          "url": "http://benchmark-results/lab7-cross-lab.csv",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "ЛР0–ЛР7: throughput",
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "nfclick-results"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 102
+      },
+      "id": 20,
+      "options": {
+        "orientation": "vertical",
+        "showValue": "auto",
+        "xField": "lab"
+      },
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "lab",
+              "text": "Лабораторная",
+              "type": "string"
+            },
+            {
+              "selector": "p50_ms",
+              "text": "p50 (ms)",
+              "type": "number"
+            }
+          ],
+          "csv_options": {
+            "delimiter": ",",
+            "skip_empty_lines": true
+          },
+          "format": "table",
+          "parser": "backend",
+          "refId": "A",
+          "source": "url",
+          "type": "csv",
+          "url": "http://benchmark-results/lab7-cross-lab.csv",
+          "url_options": {
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "ЛР0–ЛР7: latency p50",
+      "type": "barchart"
     }
   ],
   "refresh": "30s",
@@ -1142,5 +1362,5 @@
   "timezone": "browser",
   "title": "NFClick benchmark comparison",
   "uid": "nfclick-benchmark-comparison",
-  "version": 6
+  "version": 7
 }

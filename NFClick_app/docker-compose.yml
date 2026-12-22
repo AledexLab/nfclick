@@ -106,6 +106,8 @@ services:
       - ./results/lab5-cross-lab.csv:/usr/share/nginx/html/lab5-cross-lab.csv:ro
       - ./results/lab6-event-driven-scenarios.csv:/usr/share/nginx/html/lab6-event-driven-scenarios.csv:ro
       - ./results/lab6-cross-lab.csv:/usr/share/nginx/html/lab6-cross-lab.csv:ro
+      - ./results/lab7-cqrs-scenarios.csv:/usr/share/nginx/html/lab7-cqrs-scenarios.csv:ro
+      - ./results/lab7-cross-lab.csv:/usr/share/nginx/html/lab7-cross-lab.csv:ro
 
   grafana:
     image: grafana/grafana:12.2.1

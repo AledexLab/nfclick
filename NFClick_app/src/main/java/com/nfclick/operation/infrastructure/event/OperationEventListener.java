@@ -1,6 +1,8 @@
 package com.nfclick.operation.infrastructure.event;
 
 import com.nfclick.operation.infrastructure.persistence.entity.ProcessedEventEntity;
+import com.nfclick.operation.infrastructure.persistence.entity.BalanceReadEntity;
+import com.nfclick.operation.infrastructure.persistence.springdata.BalanceReadJpaRepository;
 import com.nfclick.operation.infrastructure.persistence.springdata.ProcessedEventJpaRepository;
 import org.springframework.amqp.AmqpRejectAndDontRequeueException;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
@@ -14,10 +16,15 @@ import java.util.regex.Pattern;
 @Component
 public class OperationEventListener {
     private static final Pattern EVENT_ID = Pattern.compile("\"eventId\":\"([^\"]+)\"");
+    private static final Pattern TAG_UID = Pattern.compile("\"tagUid\":\"([^\"]+)\"");
+    private static final Pattern BALANCE_AFTER = Pattern.compile("\"balanceAfter\":(-?[0-9]+)");
     private final ProcessedEventJpaRepository processedEvents;
+    private final BalanceReadJpaRepository balanceReads;
 
-    public OperationEventListener(ProcessedEventJpaRepository processedEvents) {
+    public OperationEventListener(ProcessedEventJpaRepository processedEvents,
+                                  BalanceReadJpaRepository balanceReads) {
         this.processedEvents = processedEvents;
+        this.balanceReads = balanceReads;
     }
 
     @RabbitListener(queues = RabbitEventConfiguration.ANALYTICS_QUEUE)
@@ -32,5 +39,16 @@ public class OperationEventListener {
             return;
         }
         processedEvents.save(new ProcessedEventEntity(eventId, Instant.now()));
+
+        String text = payload == null ? "" : payload;
+        Matcher tagMatcher = TAG_UID.matcher(text);
+        Matcher balanceMatcher = BALANCE_AFTER.matcher(text);
+        if (tagMatcher.find() && balanceMatcher.find()) {
+            String tagUid = tagMatcher.group(1);
+            int balance = Integer.parseInt(balanceMatcher.group(1));
+            balanceReads.findById(tagUid).ifPresentOrElse(
+                    entity -> entity.update(balance, Instant.now()),
+                    () -> balanceReads.save(new BalanceReadEntity(tagUid, balance, Instant.now())));
+        }
     }
 }
